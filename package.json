@@ -1,0 +1,35 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "joi": "^18.2.9",
+    "jose": "^6.2.12",
+    "jsonwebtoken": "^9.0.3",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.19.0",
+    "ws": "^8.21.3"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:frontend": "node --test tests/browser/*.test.js",
+    "test:rf06": "python3 tests/testar_rotas.py --testes-rf06",
+    "test:rf07": "python3 tests/testar_rotas.py --testes-rf07",
+    "test:idor": "CASHLAND_E2E=1 node --test tests/idor.test.js",
+    "test:local": "npm test && npm run test:rf06 && npm run test:rf07 && npm run test:rf08 && npm run test:frontend",
+    "test:rf08": "python3 tests/testar_rotas.py --testes-rf08",
+    "test:rf08:banco": "python3 tests/testar_orcamentos_banco.py",
+    "empacotar": "git archive --format=zip --output=../CashLand-entrega.zip HEAD"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "supabase": "^2.119.0",
+    "supertest": "^7.3.1"
+  }
+}

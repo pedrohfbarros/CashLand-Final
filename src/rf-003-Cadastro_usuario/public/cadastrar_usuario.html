@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/CashLand%20emerald%20C%20icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta — CashLand</title>
+    <link rel="stylesheet" href="/template.css">
+</head>
+
+<body>
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-box">
+            <div style="margin: auto 0;">
+                <p>Carregando... </p>
+            </div>
+            <div class="spinning-wheel"></div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="resultado-overlay">
+        <div class="loading-box" id="resultado-funcao">
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="solicitacaoCodigo-overlay">
+        <div class="loading-box" id="solicitacao-codigo">
+            <form id="meuForm-confirmar-cadastro" novalidate
+                class="dialogo-conteudo">
+                <div>
+                    <h5 style="color: rgb(0, 0, 0); margin: 0;">Digite o código enviado para o seu email</h5>
+                </div>
+                <div>
+                    <label for="input-codigo" style="font-size: 0.83em; font-weight: bold;">Código:</label>
+                    <input id="input-codigo" style="width: 150px; text-align: center;" type="text" maxlength="6"
+                        inputmode="numeric" pattern="\d{6}" placeholder="000000" autocomplete="one-time-code" required>
+                    <div id="erro-codigo"></div>
+                </div>
+                <div class="acoes-formulario">
+                    <input class="botao-dialogo" type="submit" value="Confirmar">
+                    <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay(2)" value="Cancelar">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="div-Cadastro" class="cartao">
+
+            <div id="id-Titulo">
+                <h1>CashLand</h1>
+                <input type="button" value="Voltar" id="botao-Voltar" onclick="location.href='/login'">
+            </div>
+            <form id="meuForm">
+                <h4>Cadastro de usuario</h4>
+                <div class="input-dados">
+                    <label for="Email">Nome:</label><br>
+                    <input type="text" name="Nome" id="Nome" placeholder="Ex: Daniel">
+                </div>
+                <div id="erro-nome">
+
+                </div>
+
+                <div class="input-dados">
+                    <label for="Email">Email:</label><br>
+                    <input type="email" name="Email" id="Email" placeholder="Ex: Daniel@gmail.com">
+                </div>
+
+                <div id="erro-email"></div>
+
+                <div class="input-dados">
+                    <label for="Senha">Senha:</label><br>
+                    <div class="campo-senha">
+                        <input type="password" name="Senha" id="Senha" placeholder="Ex: Dani@wpm#0*7">
+                        <button type="button" id="mostrar-senha" aria-label="Mostrar ou ocultar senha">👁</button>
+                    </div>
+                </div>
+
+                <div id="erro-senha"></div>
+                <div id="input-submit">
+                    <input type="submit" value="Enviar" id="botao-Enviar">
+                </div>
+
+            </form>
+        </div>
+    </div>
+    <script src="./validacao-joi.bundle.js"></script>
+    <script>
+        let reabrirJanelaCodigo = false;
+        let retonarLogin = false;
+        const loading = document.getElementById("loading-overlay");
+        const resultado_overlay = document.getElementById("resultado-overlay");
+        const solicitacaoCodigo_overlay = document.getElementById("solicitacaoCodigo-overlay");
+
+
+        let nome = "";
+        let email = "";
+        let senha = "";
+
+        function MostrarErro(id, mensagem) {
+            document.getElementById(id).innerHTML = `
+            <h5 style="color: var(--erro); margin-left: 80px; font-size:13px">${mensagem}</h5> `;
+        }
+        function MostrarResultado_Overlay(tipo, mensagem) {
+            if (tipo == 1) {
+                // SUCESSO
+                document.getElementById("resultado-funcao").innerHTML =
+                    `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div>
+                        <h5 style="color: var(--sucesso); margin: 0;">${mensagem}</h5>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay(1)" value="Continuar">
+                    </div>
+                </div>`
+            } else {
+                // ERRO
+                document.getElementById("resultado-funcao").innerHTML =
+                    `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div>
+                        <h5 style="color: var(--erro); margin: 0;">${mensagem}</h5>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay(1)" value="Continuar">
+                    </div>
+                </div>`
+            }
+        }
+        function FechaResultado_overlay(num) {
+            if (num === 1) {
+                resultado_overlay.style.display = "none"
+                if (reabrirJanelaCodigo) {
+                    reabrirJanelaCodigo = false; // reseta pra não reabrir de novo à toa
+                    solicitacaoCodigo_overlay.style.display = "flex";
+                } else if (retonarLogin) {
+                    reabrirJanelaCodigo = false;
+                    window.location.href = "/login";
+                }
+            } else if (num === 2) {
+                solicitacaoCodigo_overlay.style.display = "none"
+            }
+        }
+
+        // Sistema para mostrar a senha
+        const campoSenha = document.getElementById("Senha");
+        const mostrarSenha = document.getElementById("mostrar-senha");
+        mostrarSenha.addEventListener("click", () => {
+            if (campoSenha.type === "password") {
+                campoSenha.type = "text";
+                mostrarSenha.textContent = "🙈";
+            } else {
+                campoSenha.type = "password";
+                mostrarSenha.textContent = "👁";
+            }
+        });
+
+        document.getElementById("meuForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            nome = document.getElementById("Nome").value.trim();
+            email = document.getElementById("Email").value.trim();
+            senha = document.getElementById("Senha").value;
+            {
+                loading.style.display = "flex";
+                try {
+                    const response = await fetch(`/solicitar-codigo`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ nome, email, senha })
+                    });
+                    const resultado = await response.json();
+
+                    loading.style.display = "none";
+                    switch (response.status) {
+                        case 200:
+                            solicitacaoCodigo_overlay.style.display = "flex";
+                            // Não tem mensagem pois chama a tela de codigo
+                            console.log(resultado.mensagem)
+                            break;
+                        case 400:
+                            if (resultado.erros?.length) {
+                                MostrarErro("erro-nome", "");
+                                MostrarErro("erro-email", "");
+                                MostrarErro("erro-senha", "");
+                                resultado.erros.forEach(erro => {
+                                    MostrarErro(`erro-${erro.campo}`, erro.mensagem);
+                                });
+                            }
+                            break;
+                        case 409:
+                        case 500:
+                        case 429:
+                            resultado_overlay.style.display = "flex";;
+                            MostrarResultado_Overlay(2, resultado.mensagem)
+                            console.log(resultado.mensagem)
+                        default:
+                            break;
+                    }
+                } catch (error) {
+                    resultado_overlay.style.display = "flex";
+                    MostrarResultado_Overlay(2, "Ocorreu um erro, por favor tente mais tarde")
+                    console.log("Erro desconhecido: ", error)
+                }
+
+            }
+        }
+        )
+
+        document.getElementById("meuForm-confirmar-cadastro").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const codigoDigitado = document.getElementById("input-codigo").value.trim();
+
+            try {
+                solicitacaoCodigo_overlay.style.display = "none"
+                loading.style.display = "flex";
+
+                const response = await fetch('/confirmar-cadastro', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, email, senha, codigoDigitado })
+                })
+                const resultado = await response.json();
+                console.log("Codigo enviado - Client side")
+                loading.style.display = "none";
+
+                switch (response.status) {
+                    case 200:
+                        // solicitacaoCodigo_overlay.style.display = "none"
+                        resultado_overlay.style.display = "flex"
+                        MostrarResultado_Overlay(1, resultado.mensagem)
+                        retonarLogin = true;
+                        break;
+                    case 201:
+                        resultado_overlay.style.display = "flex";
+                        MostrarResultado_Overlay(1, resultado.mensagem);
+                        retonarLogin = true;
+                        break;
+                    case 400:
+                        if (resultado.erros?.length) {
+                            MostrarErro("erro-codigo", "");
+                            resultado.erros.forEach(erro => {
+                                MostrarErro(`erro-${erro.campo}`, erro.mensagem);
+                            });
+                        }
+                        break;
+                    case 401:
+                        solicitacaoCodigo_overlay.style.display = "none"
+                        resultado_overlay.style.display = "flex"
+                        MostrarResultado_Overlay(2, resultado.mensagem)
+                        reabrirJanelaCodigo = true;
+                        break;
+                    case 429: FechaResultado_overlay
+                        resultado_overlay.style.display = "flex";;
+                        MostrarResultado_Overlay(2, resultado.mensagem)
+                        console.log(resultado.mensagem)
+                    case 500:
+                        // solicitacaoCodigo_overlay.style.display = "none"
+                        resultado_overlay.style.display = "flex"
+                        MostrarResultado_Overlay(2, resultado.mensagem)
+                        break;
+                    case 501:
+                        // solicitacaoCodigo_overlay.style.display = "none"
+                        resultado_overlay.style.display = "flex"
+                        MostrarResultado_Overlay(2, resultado.mensagem)
+                        break;
+                    default:
+                        break;
+                }
+            } catch (error) {
+                // solicitacaoCodigo_overlay.style.display = "none"
+                resultado_overlay.style.display = "flex";
+                MostrarResultado_Overlay(1, "Ocorreu um erro, por favor tente mais tarde")
+                console.log("Erro desconhecido: ", error)
+            }
+        })
+    </script>
+</body>
+
+</html>

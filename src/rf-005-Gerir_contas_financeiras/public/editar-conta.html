@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/CashLand%20emerald%20C%20icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar conta — CashLand</title>
+    <link rel="stylesheet" href="/template.css">
+    <script src="/menu-superior.js" defer></script>
+</head>
+
+<body>
+    <div class="loading-overlay" id="loading-overlay" role="status">
+        <div class="loading-box">
+            <p>Carregando...</p>
+            <div class="spinning-wheel" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="resultado-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="resultado-titulo" style="display: none;">
+        <div class="loading-box dialogo-conteudo">
+            <h2 id="resultado-titulo"></h2>
+            <p id="resultado-mensagem" style="white-space: pre-line;"></p>
+            <div class="acoes-formulario">
+                <button id="confirmar-inativacao" type="button" hidden>Inativar conta</button>
+                <button id="fechar-resultado" type="button">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="container" hidden>
+        <div id="div-superior">
+
+            <div id="div-nome-sistema">
+                <a href="/tela-principal">
+                    <h1>CashLand</h1>
+                </a>
+            </div>
+
+            <div id="div-nav">
+                <button id="botao-opcoes" type="button" aria-expanded="false" aria-controls="lista-opcoes">
+                    Opções <span aria-hidden="true">▾</span>
+                </button>
+                <nav id="lista-opcoes" aria-label="Opções de navegação" hidden>
+                    <a href="/tela-principal/listar-categoria">Gerir categorias</a>
+                    <a href="/tela-principal/listar-contas">Gerir contas financeiras</a>
+                    <a href="/tela-principal/criar-transacao">Adicionar transação</a>
+                    <a href="/tela-principal/listar-transacoes">Gerir transações</a>
+                    <a href="/tela-principal/listar-metas">Gerir metas</a>
+                </nav>
+            </div>
+            <div id="div-resumo-usuario">
+                <div id="div-saldo-usuario">
+                    <button id="botao-saldo-usuario" type="button" aria-expanded="false" aria-controls="lista-contas-saldo">
+                        <small>Saldo atual <span aria-hidden="true">▾</span></small>
+                        <strong id="saldo-usuario" aria-live="polite">Carregando...</strong>
+                        <small id="nome-conta-saldo">Selecionar conta</small>
+                    </button>
+                    <div id="lista-contas-saldo" hidden>
+                        <label for="conta-saldo-usuario">Conta financeira</label>
+                        <select id="conta-saldo-usuario" size="3" disabled></select>
+                    </div>
+                </div>
+                <div id="div-nome-usuario">
+                    <h3><span id="nome-usuario"></span></h3>
+                </div>
+            </div>
+            <div id="div-usuario">
+                <a onclick="redirecionaTela()">
+                    <img src="/User_icon_black.png" alt="icone usuario">
+                </a>
+            </div>
+            <div id="form-logout">
+                <form id="meuForm-Logout">
+                    <input type="submit" value="Sair">
+                </form>
+            </div>
+
+        </div>
+
+        <main id="container-conteudo">
+            <div class="cartao">
+                <div id="id-Titulo">
+                    <h2>Editar conta</h2>
+                    <button id="botao-Voltar" type="button"
+                        onclick="window.location.href='/tela-principal/listar-contas'">Voltar</button>
+                </div>
+                <form id="form-conta" novalidate>
+                    <label for="id_conta">ID da Conta</label>
+                    <input id="id_conta" readonly disabled aria-describedby="erro-id_conta">
+                    <div id="erro-id_conta" aria-live="polite"></div>
+
+                    <label for="status_conta">Status da conta</label>
+                    <input id="status_conta" readonly disabled>
+
+                    <label for="nome_conta">Nome da conta</label>
+                    <input id="nome_conta" required minlength="2" maxlength="100" aria-describedby="erro-nome_conta">
+                    <div id="erro-nome_conta" aria-live="polite"></div>
+
+                    <label for="tipo_conta">Tipo da conta</label>
+                    <select id="tipo_conta" required aria-describedby="erro-tipo_conta">
+                        <option value="">Selecione o tipo da conta</option>
+                        <option value="Corrente">Corrente</option>
+                        <option value="Poupança">Poupança</option>
+                        <option value="Salario">Salario</option>
+                        <option value="Conjunta">Conjunta</option>
+                        <option value="Internacional">Internacional</option>
+                        <option value="Credito">Credito</option>
+                    </select>
+                    <div id="erro-tipo_conta" aria-live="polite"></div>
+                    <div id="grupo-data_fechamento" hidden>
+                        <label for="data_fechamento">Dia de fechamento</label>
+                        <input type="number" id="data_fechamento" name="data_fechamento" min="1" max="31" step="1" disabled aria-describedby="erro-data_fechamento">
+                        <div id="erro-data_fechamento" aria-live="polite"></div>
+                    </div>
+                    <div id="grupo-data_vencimento" hidden>
+                        <label for="data_vencimento">Dia de vencimento</label>
+                        <input type="number" id="data_vencimento" name="data_vencimento" min="1" max="31" step="1" disabled aria-describedby="erro-data_vencimento">
+                        <div id="erro-data_vencimento" aria-live="polite"></div>
+                    </div>
+
+                    <label for="nome_instituicao">Instituição (opcional)</label>
+                    <input id="nome_instituicao" minlength="2" maxlength="100" aria-describedby="erro-nome_instituicao">
+                    <div id="erro-nome_instituicao" aria-live="polite"></div>
+
+                    <label for="codigo_conta">Código da conta (opcional)</label>
+                    <input id="codigo_conta" type="number" min="0" step="1" aria-describedby="erro-codigo_conta">
+                    <div id="erro-codigo_conta" aria-live="polite"></div>
+
+                    <label for="data_inativacao">Data de inativação</label>
+                    <input id="data_inativacao" readonly disabled>
+
+                    <div class="acoes-formulario">
+                        <button id="salvar" type="submit" disabled>Salvar Alterações</button>
+                        <button id="inativar" type="button" class="botao-excluir" disabled>Inativar conta</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/protecao.js"></script>
+    <script>
+
+        function atualizarDiasConta() {
+            const credito = document.getElementById('tipo_conta').value === 'Credito';
+            for (const id of ['data_fechamento', 'data_vencimento']) {
+                const campo = document.getElementById(id);
+                document.getElementById(`grupo-${id}`).hidden = !credito;
+                campo.disabled = !credito || document.getElementById('tipo_conta').disabled;
+                campo.required = credito;
+                if (!credito) campo.value = '';
+            }
+        }
+        function diasConta() {
+            const credito = document.getElementById('tipo_conta').value === 'Credito';
+            return Object.fromEntries(['data_fechamento', 'data_vencimento'].map(id =>
+                [id, credito && document.getElementById(id).value !== '' ? Number(document.getElementById(id).value) : null]));
+        }
+        document.getElementById('tipo_conta').addEventListener('change', atualizarDiasConta);
+
+        // Captura os parâmetros corretos da URL
+        const urlParams = new URLSearchParams(location.search);
+        const idContaRecebido = urlParams.get('id_conta') ?? urlParams.get('id');
+        const idUsuarioRecebido = urlParams.get('id_usuario');
+
+        const loading = document.getElementById('loading-overlay');
+        const resultado = document.getElementById('resultado-overlay');
+        const conteudo = document.getElementById('container');
+        const form = document.getElementById('form-conta');
+        const salvar = document.getElementById('salvar');
+        const inativar = document.getElementById('inativar');
+        const confirmarInativacao = document.getElementById('confirmar-inativacao');
+        const fechar = document.getElementById('fechar-resultado');
+
+        let voltarAoLogin = false;
+        let contaInativa = false;
+        let sessaoPronta = false;
+        let enviando = false;
+
+        function MostrarErro(id, mensagem) {
+            const elemento = document.getElementById(id);
+            elemento.replaceChildren();
+            if (mensagem) {
+                const texto = document.createElement('h5');
+                texto.textContent = mensagem;
+                elemento.appendChild(texto);
+            }
+        }
+
+        function mostrarErrosCampos(status, dados) {
+            if (status === 400 && Array.isArray(dados.erros)) {
+                dados.erros.forEach(erro => {
+                    if (['id_conta', 'nome_conta', 'tipo_conta', 'nome_instituicao', 'codigo_conta', 'data_fechamento', 'data_vencimento'].includes(erro.campo)) {
+                        MostrarErro(`erro-${erro.campo}`, erro.mensagem);
+                    }
+                });
+                return true;
+            } else if (status === 409 && dados.mensagem) {
+                MostrarErro('erro-nome_conta', dados.mensagem);
+                return true;
+            }
+            return false;
+        }
+
+        function mostrarResultado(sucesso, mensagem) {
+            confirmarInativacao.hidden = true;
+            fechar.textContent = 'Continuar';
+            const titulo = document.getElementById('resultado-titulo');
+            if (sucesso) {
+                titulo.textContent = 'Sucesso';
+                titulo.style.color = 'var(--sucesso)';
+            } else {
+                titulo.textContent = 'Não foi possível concluir';
+                titulo.style.color = 'var(--erro)';
+            }
+            document.getElementById('resultado-mensagem').textContent = mensagem;
+            resultado.style.display = 'flex';
+            conteudo.inert = true;
+            fechar.focus();
+        }
+
+        fechar.addEventListener('click', () => {
+            confirmarInativacao.hidden = true;
+            resultado.style.display = 'none';
+            conteudo.inert = false;
+            if (voltarAoLogin) location.href = '/login';
+            else salvar.focus();
+        });
+
+        inativar.addEventListener('click', () => {
+            if (!sessaoPronta || enviando) return;
+            const acao = contaInativa ? 'reativar' : 'inativar';
+            mostrarResultado(contaInativa, `Tem certeza que deseja ${acao} esta conta?`);
+            document.getElementById('resultado-titulo').textContent = inativar.textContent;
+            confirmarInativacao.textContent = inativar.textContent;
+            confirmarInativacao.hidden = false;
+            fechar.textContent = 'Cancelar';
+        });
+
+        confirmarInativacao.addEventListener('click', async () => {
+            if (!sessaoPronta || enviando || confirmarInativacao.hidden) return;
+            const reativar = contaInativa;
+            enviando = true;
+            salvar.disabled = true;
+            inativar.disabled = true;
+            confirmarInativacao.hidden = true;
+            resultado.style.display = 'none';
+            conteudo.inert = false;
+            loading.style.display = 'flex';
+            MostrarErro('erro-id_conta', '');
+
+            try {
+                const rota = reativar ? '/usuario/reativar-conta' : '/usuario/inativar-conta';
+                const resposta = await fetch(rota, {
+                    method: 'PATCH',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id_conta: Number(idContaRecebido) })
+                });
+                const dados = await resposta.json();
+                if (resposta.status === 200 || resposta.status === 409) {
+                    sessaoPronta = await carregarDadosConta(false);
+                    if (!sessaoPronta) return;
+                }
+                if (resposta.status === 200) {
+                    mostrarResultado(true, dados.mensagem);
+                } else {
+                    voltarAoLogin = resposta.status === 401;
+                    if (voltarAoLogin) sessaoPronta = false;
+                    if (resposta.status === 400 && Array.isArray(dados.erros)) {
+                        mostrarErrosCampos(resposta.status, dados);
+                    } else {
+                        mostrarResultado(false, dados.mensagem || `Falha (HTTP ${resposta.status}).`);
+                    }
+                }
+            } catch {
+                mostrarResultado(false, 'Não foi possível confirmar a alteração do status. Consulte suas contas antes de tentar novamente.');
+            } finally {
+                loading.style.display = 'none';
+                enviando = false;
+                salvar.disabled = !sessaoPronta;
+                inativar.disabled = !sessaoPronta;
+            }
+        });
+
+        async function redirecionaTela() {
+            const usuario = await protegerPagina();
+            if (!usuario) return;
+            if (usuario.tipo === 'Admin') {
+                window.location.href = `/tela-admin/editar-usuarios?id=${usuario.id_usuario}`;
+            } else {
+                window.location.href = '/tela-principal/editar-usuario';
+            }
+        }
+
+        document.getElementById('meuForm-Logout').addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+            loading.style.display = 'flex';
+            try {
+                const resposta = await fetch('/logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                if (!resposta.ok) throw new Error('Falha ao sair. Tente novamente.');
+
+                localStorage.removeItem('tipo');
+                window.location.href = '/login';
+            } catch (erro) {
+                mostrarResultado(false, erro.message);
+            } finally {
+                loading.style.display = 'none';
+            }
+        });
+
+        async function carregarDadosConta(atualizarCampos = true) {
+            try {
+                const resposta = await fetch('/usuario/listar-contas', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                const contas = await resposta.json();
+                if (!resposta.ok) {
+                    voltarAoLogin = resposta.status === 401;
+                    mostrarResultado(false, contas.mensagem || `Falha ao carregar a conta (HTTP ${resposta.status}).`);
+                    return false;
+                }
+
+                let dadosResposta = null;
+                if (Array.isArray(contas)) {
+                    dadosResposta = contas.find(conta => Number(conta.id_conta) === Number(idContaRecebido));
+                }
+                if (!dadosResposta) {
+                    mostrarResultado(false, 'Conta não encontrada. Verifique os IDs.');
+                    return false;
+                }
+
+                document.getElementById('id_conta').value = dadosResposta.id_conta;
+                document.getElementById('status_conta').value = dadosResposta.status_conta;
+                document.getElementById('data_inativacao').value = dadosResposta.data_inativacao
+                    ? new Date(dadosResposta.data_inativacao).toLocaleDateString('pt-BR') : '---';
+                if (atualizarCampos) {
+                    document.getElementById('nome_conta').value = dadosResposta.nome_conta;
+                    document.getElementById('tipo_conta').value = dadosResposta.tipo_conta;
+                    for (const id of ['data_fechamento', 'data_vencimento']) document.getElementById(id).value = dadosResposta[id] ?? '';
+                    atualizarDiasConta();
+                    document.getElementById('nome_instituicao').value = dadosResposta.nome_instituicao ?? '';
+                    document.getElementById('codigo_conta').value = dadosResposta.codigo_conta ?? '';
+                }
+                contaInativa = dadosResposta.status_conta === 'Inativo';
+                inativar.textContent = contaInativa ? 'Reativar conta' : 'Inativar conta';
+                inativar.className = contaInativa ? 'btn-primary' : 'botao-excluir';
+                return true;
+            } catch {
+                mostrarResultado(false, 'Erro ao comunicar com a API para buscar dados.');
+                return false;
+            }
+        }
+
+        async function iniciar() {
+            loading.style.display = 'flex';
+            try {
+                const usuario = await protegerPagina();
+                if (!usuario) return;
+
+                document.getElementById('nome-usuario').textContent = usuario.nome.slice(0, 8);
+                atualizarSaldoUsuario(usuario.id_usuario);
+                conteudo.hidden = false;
+                if (!idContaRecebido || idContaRecebido.trim() === '' || !Number.isInteger(Number(idContaRecebido)) || Number(idContaRecebido) < 0) {
+                    mostrarResultado(false, 'ID da conta não fornecido ou inválido na URL.');
+                    return;
+                }
+                if (idUsuarioRecebido !== null && (idUsuarioRecebido.trim() === '' || Number(idUsuarioRecebido) !== Number(usuario.id_usuario))) {
+                    mostrarResultado(false, 'O ID do usuário na URL não corresponde ao usuário autenticado.');
+                    return;
+                }
+
+                const contaCarregada = await carregarDadosConta();
+                sessaoPronta = contaCarregada;
+                salvar.disabled = !sessaoPronta;
+                inativar.disabled = !sessaoPronta;
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        form.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+            if (!sessaoPronta || enviando) return;
+
+            MostrarErro('erro-id_conta', '');
+            MostrarErro('erro-nome_conta', '');
+            MostrarErro('erro-tipo_conta', '');
+            MostrarErro('erro-data_fechamento', '');
+            MostrarErro('erro-data_vencimento', '');
+            MostrarErro('erro-nome_instituicao', '');
+            MostrarErro('erro-codigo_conta', '');
+            enviando = true;
+            salvar.disabled = true;
+            inativar.disabled = true;
+            loading.style.display = 'flex';
+
+            try {
+                const codigo_conta = document.getElementById('codigo_conta').value.trim();
+                const resposta = await fetch('/usuario/editar-conta', {
+                    method: 'PATCH',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id_conta: Number(idContaRecebido),
+                        nome_conta: document.getElementById('nome_conta').value.trim(),
+                        ...diasConta(),
+                        tipo_conta: document.getElementById('tipo_conta').value,
+                        nome_instituicao: document.getElementById('nome_instituicao').value.trim(),
+                        codigo_conta: codigo_conta === '' ? null : codigo_conta
+                    })
+                });
+
+                const tipo = resposta.headers.get('content-type') || '';
+                if (!tipo.includes('application/json')) {
+                    mostrarResultado(false, `Resposta inesperada da API (HTTP ${resposta.status}).`);
+                    return;
+                }
+
+                const dados = await resposta.json();
+                let mensagem = dados.mensagem || dados.erro;
+                if (!mensagem) {
+                    if (resposta.ok) {
+                        mensagem = 'Operação concluída.';
+                    } else {
+                        mensagem = `Falha (HTTP ${resposta.status}).`;
+                    }
+                }
+
+                if (!resposta.ok) {
+                    voltarAoLogin = resposta.status === 401;
+                    if (voltarAoLogin) sessaoPronta = false;
+                    const exibiuErro = mostrarErrosCampos(resposta.status, dados);
+                    if (!exibiuErro) {
+                        if (Array.isArray(dados.erros)) {
+                            mensagem += '\n' + dados.erros.map(erro => erro.mensagem).join('\n');
+                        }
+                        mostrarResultado(false, mensagem);
+                    }
+                    return;
+                }
+
+                mostrarResultado(true, mensagem);
+            } catch {
+                mostrarResultado(false, 'Não foi possível confirmar o resultado. Verifique a conexão.');
+            } finally {
+                loading.style.display = 'none';
+                enviando = false;
+                salvar.disabled = !sessaoPronta;
+                inativar.disabled = !sessaoPronta;
+            }
+        });
+
+        iniciar();
+        new MutationObserver(atualizarDiasConta).observe(document.getElementById('tipo_conta'), { attributes: true, attributeFilter: ['disabled'] });
+        document.getElementById('tipo_conta').closest('form').addEventListener('reset', () => setTimeout(atualizarDiasConta, 0));
+        atualizarDiasConta();
+    </script>
+</body>
+
+</html>

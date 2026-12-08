@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/CashLand%20emerald%20C%20icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashLand</title>
+    <link rel="stylesheet" href="/template.css">
+    <script src="/menu-superior.js" defer></script>
+</head>
+
+<body>
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-box">
+            <div style="margin: auto 0;">
+                <p>Carregando... </p>
+            </div>
+            <div class="spinning-wheel"></div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="resultado-overlay">
+        <div class="loading-box" id="resultado-funcao">
+        </div>
+    </div>
+    <div id="container">
+        <div id="div-superior">
+
+            <div id="div-nome-sistema">
+                <a href="/tela-principal">
+                    <h1>CashLand</h1>
+                </a>
+            </div>
+
+            <div id="div-nav">
+                <button id="botao-opcoes" type="button" aria-expanded="false" aria-controls="lista-opcoes">
+                    Opções <span aria-hidden="true">▾</span>
+                </button>
+                <nav id="lista-opcoes" aria-label="Opções de navegação" hidden>
+                    <a href="/tela-principal/listar-categoria">Gerir categorias</a>
+                    <a href="/tela-principal/listar-contas">Gerir contas financeiras</a>
+                    <a href="/tela-principal/listar-metas">Gerir metas</a>
+                </nav>
+            </div>
+            <div id="div-nome-usuario">
+                <h3><span id="nome-usuario"></span></h3>
+            </div>
+            <div id="div-usuario">
+                <a onclick="redirecionaTela()">
+                    <img src="/User_icon_black.png" alt="icone usuario">
+                </a>
+            </div>
+            <div id="form-logout">
+                <form id="meuForm-Logout">
+                    <input type="submit" value="Sair">
+                </form>
+            </div>
+        </div>
+        <div id="container-conteudo">
+
+        </div>
+    </div>
+
+    <script>
+        let retonarLogin = false;
+        const loading = document.getElementById("loading-overlay");
+        const resultado_overlay = document.getElementById("resultado-overlay");
+
+        loading.style.display = 'flex'
+
+        function MostrarResultado_Overlay(tipo, mensagem) {
+            if (tipo == 1) {
+                document.getElementById("resultado-funcao").innerHTML =
+                    `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div>
+                        <h5 style="color: var(--sucesso); margin: 0;">${mensagem}</h5>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay()" value="Continuar">
+                    </div>
+                </div>`
+            } else {
+                document.getElementById("resultado-funcao").innerHTML =
+                    `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div>
+                        <h5 style="color: var(--erro); margin: 0;">${mensagem}</h5>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay()" value="Continuar">
+                    </div>
+                </div>`
+            }
+        }
+        function FechaResultado_overlay() {
+            if (!retonarLogin) {
+                resultado_overlay.style.display = "none"
+            } else if (retonarLogin) {
+                window.location.href = "/login"
+            }
+        }
+        async function protegerPagina(tipoExigido = null) {
+
+            try {
+                const resposta = await fetch('/me', {
+                    method: 'GET',
+                    credentials: 'include',
+                });
+                if (resposta.status === 429) {
+                    const dados = await resposta.json().catch(() => ({}));
+                    loading.style.display = 'none';
+                    resultado_overlay.style.display = 'flex';
+                    MostrarResultado_Overlay(0, dados.mensagem || 'Limite de requisições atingido. Tente novamente mais tarde.');
+                    return;
+                }
+                const usuario = await resposta.json();
+                switch (resposta.status) {
+                    case 200:
+                        loading.style.display = 'none'
+                        console.log("Usuario autenticado")
+                        break;
+                    case 401:
+                        loading.style.display = 'none'
+                        resultado_overlay.style.display = "flex";
+                        MostrarResultado_Overlay(0, usuario.mensagem)
+                        console.log(usuario.mensagem)
+                        retonarLogin = true;
+                    default:
+                        break;
+                }
+
+                if (tipoExigido && usuario.tipo !== tipoExigido) {
+                    window.location.href = '/tela-principal'; // logado, mas sem permissão
+                    return;
+                }
+
+                return usuario; // devolve os dados pra página usar (ex: mostrar nome)
+            } catch {
+                localStorage.removeItem('tipo');
+                window.location.href = '/login';
+            }
+        }
+
+        async function redirecionaTela(){
+            const data = await protegerPagina()
+            if (!data) return;
+            if (data.tipo === 'Comum') {
+                window.location.href = '/tela-principal/editar-usuario'
+            } else if (data.tipo === 'Admin') {
+                window.location.href = `/tela-admin/editar-usuarios?id=${data.id_usuario}`
+            }
+        }
+        protegerPagina().then(usuario => {
+            if (!usuario) return;
+            document.getElementById('nome-usuario').textContent = usuario.nome.slice(0, 8);
+        });
+
+        document.getElementById("meuForm-Logout").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const resposta = await fetch('/logout', {
+                method: 'POST',
+                credentials: 'include'
+            });
+            if (resposta.status === 429) {
+                const dados = await resposta.json().catch(() => ({}));
+                loading.style.display = 'none';
+                resultado_overlay.style.display = 'flex';
+                MostrarResultado_Overlay(0, dados.mensagem || 'Limite de requisições atingido. Tente novamente mais tarde.');
+                return;
+            }
+            console.log(resposta.mensagem)
+
+            localStorage.removeItem('tipo');
+            window.location.href = '/login';
+        });
+    </script>
+</body>
+
+</html>

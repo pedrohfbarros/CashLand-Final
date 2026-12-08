@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/CashLand%20emerald%20C%20icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários — Admin — CashLand</title>
+    <link rel="stylesheet" href="/template.css">
+    <script src="/menu-superior.js" defer></script>
+</head>
+
+<body>
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-box">
+            <div style="margin: auto 0;">
+                <p>Carregando... </p>
+            </div>
+            <div class="spinning-wheel"></div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="resultado-overlay">
+        <div class="loading-box" id="resultado-funcao">
+        </div>
+    </div>
+    <div id="container">
+        <div id="div-superior">
+
+            <div id="div-nome-sistema">
+                <a href="/tela-admin">
+                    <h1>CashLand</h1>
+                </a>
+            </div>
+
+            <div id="div-nav">
+                <button id="botao-opcoes" type="button" aria-expanded="false" aria-controls="lista-opcoes">
+                    Opções <span aria-hidden="true">▾</span>
+                </button>
+                <nav id="lista-opcoes" aria-label="Opções de navegação" hidden>
+                    <a href="/tela-admin/listar-usuarios">Gerir usuários</a>
+                    <a href="/tela-admin/listar-categoria">Gerir categorias</a>
+                    <a href="/tela-admin/listar-contas">Gerir contas financeiras</a>
+                    <a href="/tela-admin/listar-transacoes">Gerir transações</a>
+                    <a href="/tela-admin/listar-metas">Gerir metas</a>
+                </nav>
+            </div>
+            <div id="div-nome-usuario">
+                <h3><span id="nome-usuario"></span></h3>
+            </div>
+            <div id="div-usuario">
+                <a onclick="redirecionaTela()">
+                    <img src="/User_icon_black.png" alt="icone usuario">
+                </a>
+            </div>
+            <div id="form-logout">
+                <form id="meuForm-Logout">
+                    <input type="submit" value="Sair">
+                </form>
+            </div>
+
+        </div>
+        <div id="container-conteudo" class="pagina-listagem">
+            <div id="div-form-tabela">
+                <form id="form-listar-usuarios">
+                    <label for="id-ou-nome">Nome ou id do usuario:
+                        <input type="text" id="id-ou-nome">
+                    </label>
+                    <input type="submit" value="Pesquisar">
+                </form>
+            </div>
+            <div id="div-tabela">
+                <table class="tabela-listagem tabela-usuarios">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="th-opcoes">Opções</th>
+                            <th scope="col" style="width: 80px;">id</th>
+                            <th scope="col" style="width: 250px;">nome</th>
+                            <th scope="col" style="width: 250px;">email</th>
+                            <th scope="col" style="width: 120px;">tipo</th>
+                            <th scope="col" style="width: 150px;">status</th>
+                            <th scope="col" style="width: 150px;">data criação</th>
+                            <th scope="col" style="width: 150px;">data desativação</th>
+                        </tr>
+
+                    </thead>
+                    <tbody id="corpo-tabela">
+                        <!-- Esse campo será preenchido pela função RenderizarTabelaHistorico pelo Javascript-->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="/menu-tabela.js"></script>
+    <script>
+        const menuTabela = criarMenuTabela(document.getElementById('corpo-tabela'),
+            () => retornarLogin || retornarTelaPrincipal);
+        let retornarLogin = false;
+        let retornarTelaPrincipal = false;
+        let recarregarPagina = false
+        const loading = document.getElementById("loading-overlay");
+        const resultado_overlay = document.getElementById("resultado-overlay");
+
+        loading.style.display = 'flex'
+
+        function MostrarResultado_Overlay(tipo, mensagem) {
+            if (tipo == 1) {
+                document.getElementById("resultado-funcao").innerHTML =
+                    `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div>
+                        <h5 style="color: var(--sucesso); margin: 0;">${mensagem}</h5>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay(1)" value="Continuar">
+                    </div>
+                </div>`
+            } else {
+                document.getElementById("resultado-funcao").innerHTML =
+                    `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div>
+                        <h5 style="color: var(--erro); margin: 0;">${mensagem}</h5>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="FechaResultado_overlay(1)" value="Continuar">
+                    </div>
+                </div>`
+            }
+        }
+        function FechaResultado_overlay(num) {
+            if (num === 1) {
+                resultado_overlay.style.display = "none"
+                if (retornarLogin) {
+                    window.location.href = "/login"
+                } else if (retornarTelaPrincipal) {
+                    window.location.href = '/tela-principal';
+                } else if (recarregarPagina) {
+                    location.reload();
+                }
+            } else {
+
+            }
+        }
+
+        function confirmarDelete(id) {
+            resultado_overlay.style.display = "flex";
+            document.getElementById("resultado-funcao").innerHTML =
+                `<div id="div-resultado-overlay"
+                    class="dialogo-conteudo">
+                    <div class="confirmacao-exclusao">
+                        <h5>Tem certeza que deseja deletar PERMANENTEMENTE esse usuario?</h5>
+                        <p>Essa ação não poderá ser desfeita</p>
+                    </div>
+                    <div class="acoes-formulario">
+                     <input class="botao-dialogo" type="button" onclick="excluir(${id})" value="Continuar">
+                     <input class="botao-dialogo" type="button" onclick="resultado_overlay.style.display = 'none'" value="Cancelar">
+                    </div>
+                </div>`
+        }
+        async function redirecionaTela() {
+            const data = await protegerPagina()
+            if (!data) return;
+            if (data.tipo === 'Comum') {
+                window.location.href = '/tela-principal/editar-usuario'
+            } else if (data.tipo === 'Admin') {
+                window.location.href = `/tela-admin/editar-usuarios?id=${data.id_usuario}`
+            }
+        }
+        async function protegerPagina(tipoExigido = null) {
+
+            try {
+                const resposta = await fetch('/me', {
+                    method: 'GET',
+                    credentials: 'include',
+                });
+                if (resposta.status === 429) {
+                    const dados = await resposta.json().catch(() => ({}));
+                    loading.style.display = 'none';
+                    resultado_overlay.style.display = 'flex';
+                    MostrarResultado_Overlay(0, dados.mensagem || 'Limite de requisições atingido. Tente novamente mais tarde.');
+                    return;
+                }
+                const usuario = await resposta.json();
+                switch (resposta.status) {
+                    case 200:
+                        loading.style.display = 'none'
+                        console.log("Usuario autenticado")
+                        break;
+                    case 401:
+                        loading.style.display = 'none'
+                        resultado_overlay.style.display = "flex";
+                        MostrarResultado_Overlay(0, usuario.mensagem)
+                        console.log(usuario.mensagem)
+                        retornarLogin = true;
+                    default:
+                        break;
+                }
+
+                if (tipoExigido && usuario.tipo !== tipoExigido) {
+                    lloading.style.display = 'none'
+                    console.log("Acesso negado")
+                    resultado_overlay.style.display = "flex";
+                    MostrarResultado_Overlay(0, "Acesso restrito a administradores!")
+                    retornarTelaPrincipal = true;
+                }
+
+                return usuario; // devolve os dados pra página usar (ex: mostrar nome)
+            } catch {
+                localStorage.removeItem('tipo');
+                window.location.href = '/login';
+            }
+        }
+
+
+        protegerPagina("Admin").then(usuario => {
+            if (!usuario) return;
+            document.getElementById('nome-usuario').textContent = usuario.nome.slice(0, 8);
+        });
+
+        async function editar(id) {
+            window.location.href = `/tela-admin/editar-usuarios?id=${id}`
+        }
+        // =======================================================================================================
+        async function excluir(id) {
+            resultado_overlay.style.display = "none";
+            loading.style.display = "flex"
+
+            const response = await fetch(`/admin/deletar-usuario/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            })
+            const data = await response.json()
+
+            if (response.status === 200) {
+                loading.style.display = "none"
+                resultado_overlay.style.display = "flex";
+                MostrarResultado_Overlay(1, data.mensagem)
+                recarregarPagina = true;
+                console.log(data.mensagem)
+            } else {
+                loading.style.display = "none"
+                resultado_overlay.style.display = "flex";
+                MostrarResultado_Overlay(2, data.mensagem)
+                console.log(data.mensagem)
+            }
+        }
+        //  GET /logout
+
+        document.getElementById("meuForm-Logout").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const resposta = await fetch('/logout', {
+                method: 'POST',
+                credentials: 'include'
+            });
+            if (resposta.status === 429) {
+                const dados = await resposta.json().catch(() => ({}));
+                loading.style.display = 'none';
+                resultado_overlay.style.display = 'flex';
+                MostrarResultado_Overlay(0, dados.mensagem || 'Limite de requisições atingido. Tente novamente mais tarde.');
+                return;
+            }
+            console.log(resposta.mensagem)
+
+            localStorage.removeItem('tipo');
+            window.location.href = '/login';
+        });
+
+        document.getElementById("form-listar-usuarios").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const pesquisa = document.getElementById("id-ou-nome").value
+
+            const resposta = await fetch(`/admin/listar-usuarios/?pesquisa=${pesquisa}`, {
+                method: 'GET',
+                credentials: 'include'
+            });
+            const usuario = await resposta.json();
+            console.log(usuario)
+
+
+            switch (resposta.status) {
+                case 200:
+                case 201:
+                    document.getElementById('corpo-tabela').innerHTML = usuario.map(c =>
+                        `
+                    <tr>
+                        <td>${c.id_usuario}</td>
+                        <td>${c.nome}</td>
+                        <td>${c.email}</td>
+                        <td>${c.tipo}</td>
+                        <td>${c.status_usuario}</td>
+                        <td>${c.data_criacao ? new Date(c.data_criacao).toLocaleDateString('pt-BR') : '---'}</td>
+                        <td>${c.data_inativacao ? new Date(c.data_inativacao).toLocaleDateString('pt-BR') : '---'}</td>
+                        <template class="acoes-registro">
+                            <button onclick="editar(${c.id_usuario})">Editar</button>
+                            <button class="botao-excluir" onclick="confirmarDelete(${c.id_usuario})">Excluir</button>
+                        </template>
+                        </tr>
+                `).join("");
+                    document.querySelectorAll('#corpo-tabela tr').forEach(linha => {
+                        const modelo = linha.querySelector('template');
+                        const acoes = document.createElement('div');
+                        acoes.className = 'acoes-tabela';
+                        acoes.appendChild(modelo.content);
+                        modelo.remove();
+                        menuTabela.registrar(linha, acoes);
+                    });
+                    break;
+                default:
+                    break;
+            }
+
+        })
+    </script>
+</body>
+
+</html>

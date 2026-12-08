@@ -1,0 +1,39 @@
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Credenciais e sessões
+cookies*.txt
+*.pem
+*.key
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Ferramentas de desenvolvimento
+.claude/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Arquivos temporários
+old.js
+src/testar_rotas_cashland.py
+
+# Documentação interna
+docs/Avaliacoes/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Dados do projeto original
+/database/seeds/
