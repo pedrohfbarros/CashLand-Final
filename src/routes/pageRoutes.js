@@ -151,4 +151,9 @@ router.get('/tela-admin/editar-orcamento', (req, res) => {
     res.sendFile(path.join(__dirname, '../rf-008-Gerir_orcamentos/public/ADMIN_editar-orcamento.html'));
 });
 
+// RF-FINAL01 - Agenda Financeira
+router.get('/tela-principal/agenda', (req, res) => {
+    res.sendFile(path.join(__dirname, '../rf-final01/index.html'));
+});
+
 export default router;
