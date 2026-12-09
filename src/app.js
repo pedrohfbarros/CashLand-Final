@@ -22,6 +22,8 @@ import metasRoutes from './routes/metasRoutes.js';
 import adminMetasRoutes from './routes/adminMetasRoutes.js';
 import orcamentosRoutes from './routes/orcamentosRoutes.js';
 import adminOrcamentosRoutes from './routes/adminOrcamentosRoutes.js';
+import agendaRoutes from './routes/agendaRoutes.js';
+
 
 // Array com as CORS local
 let origemAutorizada = [];
@@ -59,6 +61,7 @@ app.use('/', pageRoutes);
 app.use(Express.static(path.join(__dirname, 'public')));
 app.use(Express.static(path.join(__dirname, '../rf-003-Cadastro_usuario/public')));
 app.use(Express.static(path.join(__dirname, '../rf-009-Dashboard/public')));
+app.use('/rf-final01', Express.static(path.join(__dirname, '../rf-final01')));
 app.use(Express.static(path.join(__dirname, '../img')));
 
 app.use('/', authRoutes);
@@ -74,6 +77,7 @@ app.use('/admin', adminContas);
 app.use('/admin', adminTransacoesRoutes);
 app.use('/admin', adminMetasRoutes);
 app.use('/admin', adminOrcamentosRoutes);
+app.use('/api/agenda', agendaRoutes);
 
 // IMPORTANTE: Ultima rota do sistema para redirecionar em caso de rota não existir
 app.use((req, res) => {

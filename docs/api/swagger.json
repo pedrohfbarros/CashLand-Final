@@ -3,7 +3,7 @@
   "info": {
     "title": "CashLand API",
     "version": "1.0.0",
-    "description": "Contrato da implementação atual: 64 operações de API das RF-002 a RF-008. A RF-009 (Dashboard, tela principal) não acrescenta operações: consome GET /me, /usuario/listar-contas, /usuario/verificar-saldo, /usuario/listar-categoria, /usuario/listar-transacoes, /usuario/listar-metas e /usuario/listar-orcamentos; cria registros por POST /usuario/criar-transacao, /usuario/criar-categoria, /usuario/criar-meta e /usuario/criar-orcamento; efetiva pendências por PATCH /usuario/editar-transacao; e exclui por DELETE /usuario/excluir-transacao/{id_transacao} e /usuario/deletar-meta/{id_meta}. Páginas HTML, arquivos estáticos e /api-docs não são endpoints de negócio e não integram paths. Não existem rotas adicionais de detalhe ou paginação: os filtros das listagens consultam os registros.\n\nAutenticação real: JWT recebido exclusivamente no cookie token. Authorization: Bearer não é lido pelo backend. O login define cookie HttpOnly, SameSite=Strict, duração de duas horas e Secure em produção. Use o login na mesma origem do Swagger UI para que o navegador envie o cookie; o campo Authorize de cookie não consegue definir manualmente um cabeçalho Cookie no navegador. Em curl, use -c e -b. Os endpoints /usuario aceitam sessões Comum e Admin; /admin exige tipo Admin no JWT. O middleware de autenticação valida o JWT, mas não reconsulta status/perfil no banco a cada chamada; verificações adicionais constam em cada operação.\n\nRequisições JSON: quando há Joi, campos desconhecidos são rejeitados, erros são acumulados e os tipos compatíveis são convertidos (exceto valor_meta e valor_orcamento, estritos). Os schemas descrevem os tipos normalizados; conversões e arredondamentos estão indicados nos campos. PATCH pode exigir campos completos, conforme cada schema. Arrays de query usam a chave repetida, por exemplo id_contas=10&id_contas=11. Null permitido pelo Joi em parâmetros não significa que o texto literal null da URL seja convertido em null; omita o filtro para não aplicá-lo.\n\nRespostas: mensagens e status preservam o código, inclusive grafia, 203 no login, 201 na pesquisa de usuários e 501 na solicitação administrativa de reset. Não há envelope global nem paginação no servidor. Erros tratados retornam JSON; sem middleware global de erros, exceções não tratadas e falhas do parser Express usam HTML (500, JSON malformado 400 e corpo acima de 100 KB 413). Caminhos inexistentes retornam a página HTML 404, não um erro JSON desta API. Rate limits são por IP, compartilhados entre rotas que usam a mesma instância e executados antes da autenticação; 429 inclui Retry-After.\n\nIDs gerados, timestamps, saldo, valor_atual e status de metas são saídas do banco/backend, não campos de criação. Restrições de DDL podem causar 500 mesmo para valores aceitos pelo Joi; os DDLs são referências locais e não houve execução contra o banco publicado. Todos os exemplos são fictícios."
+    "description": "Contrato da implementação atual: 69 operações de API: 64 das RF-002 a RF-008 e 5 do RF-FINAL01 — Agenda Financeira. A RF-009 (Dashboard, tela principal) não acrescenta operações: consome GET /me, /usuario/listar-contas, /usuario/verificar-saldo, /usuario/listar-categoria, /usuario/listar-transacoes, /usuario/listar-metas e /usuario/listar-orcamentos; cria registros por POST /usuario/criar-transacao, /usuario/criar-categoria, /usuario/criar-meta e /usuario/criar-orcamento; efetiva pendências por PATCH /usuario/editar-transacao; e exclui por DELETE /usuario/excluir-transacao/{id_transacao} e /usuario/deletar-meta/{id_meta}. Páginas HTML, arquivos estáticos e /api-docs não são endpoints de negócio e não integram paths. Nas RF-002 a RF-008 não existem rotas adicionais de detalhe ou paginação; a Agenda Financeira possui consulta por ID e paginação.\n\nAutenticação real: JWT recebido exclusivamente no cookie token. Authorization: Bearer não é lido pelo backend. O login define cookie HttpOnly, SameSite=Strict, duração de duas horas e Secure em produção. Use o login na mesma origem do Swagger UI para que o navegador envie o cookie; o campo Authorize de cookie não consegue definir manualmente um cabeçalho Cookie no navegador. Em curl, use -c e -b. Os endpoints /usuario aceitam sessões Comum e Admin; /admin exige tipo Admin no JWT. O middleware de autenticação valida o JWT, mas não reconsulta status/perfil no banco a cada chamada; verificações adicionais constam em cada operação.\n\nRequisições JSON: quando há Joi, campos desconhecidos são rejeitados, erros são acumulados e os tipos compatíveis são convertidos (exceto valor_meta, valor_orcamento e valor_estimado da Agenda, estritos). Os schemas descrevem os tipos normalizados; conversões e arredondamentos estão indicados nos campos. PATCH pode exigir campos completos, conforme cada schema. Arrays de query usam a chave repetida, por exemplo id_contas=10&id_contas=11. Null permitido pelo Joi em parâmetros não significa que o texto literal null da URL seja convertido em null; omita o filtro para não aplicá-lo.\n\nRespostas: mensagens e status preservam o código, inclusive grafia, 203 no login, 201 na pesquisa de usuários e 501 na solicitação administrativa de reset. Não há envelope global. A Agenda Financeira usa envelope de listagem com paginação. Erros tratados retornam JSON; sem middleware global de erros, exceções não tratadas e falhas do parser Express usam HTML (500, JSON malformado 400 e corpo acima de 100 KB 413). Caminhos inexistentes retornam a página HTML 404, não um erro JSON desta API. Rate limits são por IP, compartilhados entre rotas que usam a mesma instância e executados antes da autenticação; 429 inclui Retry-After.\n\nIDs gerados, timestamps, saldo, valor_atual e status de metas são saídas do banco/backend, não campos de criação. Restrições de DDL podem causar 500 mesmo para valores aceitos pelo Joi; os DDLs das RF anteriores são referências locais; o DDL consolidado da Agenda foi reconstruído a partir da estrutura do Supabase de avaliação. Todos os exemplos são fictícios.\n\nRF-FINAL01: compromissos independentes das transações; situação Vencido é calculada no fuso America/Sao_Paulo. Edição parcial por PATCH, conforme seção 4.3 do guia v16.3. O cookie token é enviado pelo navegador após login na mesma origem."
   },
   "servers": [
     {
@@ -32,6 +32,10 @@
     },
     {
       "name": "RF-008 — Orçamentos"
+    },
+    {
+      "name": "RF-FINAL01 — Agenda Financeira",
+      "description": "Gerenciamento de compromissos financeiros do usuário autenticado."
     }
   ],
   "paths": {
@@ -14754,6 +14758,772 @@
           }
         ]
       }
+    },
+    "/api/agenda": {
+      "post": {
+        "tags": [
+          "RF-FINAL01 — Agenda Financeira"
+        ],
+        "summary": "Cadastrar compromisso",
+        "description": "O proprietário vem da sessão. Não altera o saldo financeiro. Categoria opcional deve pertencer ao usuário.",
+        "operationId": "rfFinal01CriarAgenda",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Muitas tentativas de criação de registros realizadas. Tente novamente em 15 minutos."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalRegistro"
+                },
+                "example": {
+                  "id_agenda": 2,
+                  "titulo": "Conta de energia",
+                  "descricao": "Pagamento mensal de energia",
+                  "id_categoria": null,
+                  "valor_estimado": 180,
+                  "data_vencimento": "2026-12-20",
+                  "tipo": "Pagamento",
+                  "prioridade": "Alta",
+                  "status": "Pendente",
+                  "data_criacao": "2026-12-08T21:00:00-03:00",
+                  "data_atualizacao": "2026-12-08T21:00:00-03:00",
+                  "situacao": "Pendente"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos.",
+                  "erros": [
+                    {
+                      "campo": "valor_estimado",
+                      "mensagem": "\"valor_estimado\" está abaixo do mínimo permitido."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Categoria inexistente ou de outro usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Categoria não encontrada."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível salvar ou excluir devido a um conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgendaFinalCriar"
+              },
+              "example": {
+                "titulo": "Conta de energia",
+                "descricao": "Pagamento mensal de energia",
+                "id_categoria": null,
+                "valor_estimado": 180,
+                "data_vencimento": "2026-12-20",
+                "tipo": "Pagamento",
+                "prioridade": "Alta",
+                "status": "Pendente"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "RF-FINAL01 — Agenda Financeira"
+        ],
+        "summary": "Listar compromissos",
+        "description": "Somente registros próprios, ordenados por vencimento e ID. Período inclusivo; início deve ser anterior ou igual ao fim. Pendente exclui vencidos; Vencido é calculado.",
+        "operationId": "rfFinal01ListarAgenda",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Muitas solicitações de listagem realizadas. Tente novamente em 10 minutos."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Lista paginada de compromissos próprios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalLista"
+                },
+                "examples": {
+                  "comRegistros": {
+                    "value": {
+                      "dados": [
+                        {
+                          "id_agenda": 2,
+                          "titulo": "Conta de energia",
+                          "descricao": "Pagamento mensal de energia",
+                          "id_categoria": null,
+                          "valor_estimado": 180,
+                          "data_vencimento": "2026-12-20",
+                          "tipo": "Pagamento",
+                          "prioridade": "Alta",
+                          "status": "Pendente",
+                          "data_criacao": "2026-12-08T21:00:00-03:00",
+                          "data_atualizacao": "2026-12-08T21:00:00-03:00",
+                          "situacao": "Pendente"
+                        }
+                      ],
+                      "total": 1,
+                      "pagina": 1,
+                      "limite": 50
+                    }
+                  },
+                  "vazia": {
+                    "value": {
+                      "dados": [],
+                      "total": 0,
+                      "pagina": 1,
+                      "limite": 50
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtro inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Pagamento",
+                "Recebimento",
+                "Outro"
+              ]
+            },
+            "example": "Pagamento"
+          },
+          {
+            "name": "prioridade",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Baixa",
+                "Media",
+                "Alta"
+              ]
+            },
+            "example": "Alta"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Pendente",
+                "Concluido",
+                "Vencido"
+              ]
+            },
+            "example": "Pendente"
+          },
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Data de calendário válida entre 2000-01-01 e 2100-12-31, inclusive."
+            },
+            "example": "2026-12-01"
+          },
+          {
+            "name": "fim",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Data de calendário válida entre 2000-01-01 e 2100-12-31, inclusive."
+            },
+            "example": "2026-12-31"
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            },
+            "example": 10
+          }
+        ]
+      }
+    },
+    "/api/agenda/{id_agenda}": {
+      "get": {
+        "tags": [
+          "RF-FINAL01 — Agenda Financeira"
+        ],
+        "summary": "Consultar compromisso",
+        "description": "Consulta somente registro próprio.",
+        "operationId": "rfFinal01DetalharAgenda",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Muitas solicitações de listagem realizadas. Tente novamente em 10 minutos."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalRegistro"
+                },
+                "example": {
+                  "id_agenda": 2,
+                  "titulo": "Conta de energia",
+                  "descricao": "Pagamento mensal de energia",
+                  "id_categoria": null,
+                  "valor_estimado": 180,
+                  "data_vencimento": "2026-12-20",
+                  "tipo": "Pagamento",
+                  "prioridade": "Alta",
+                  "status": "Pendente",
+                  "data_criacao": "2026-12-08T21:00:00-03:00",
+                  "data_atualizacao": "2026-12-08T21:00:00-03:00",
+                  "situacao": "Pendente"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Compromisso inexistente ou de outro usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Compromisso não encontrado."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id_agenda",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "example": 2
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "RF-FINAL01 — Agenda Financeira"
+        ],
+        "summary": "Editar compromisso",
+        "description": "Atualização parcial; informe ao menos um campo permitido. O proprietário não pode ser alterado.",
+        "operationId": "rfFinal01EditarAgenda",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Muitas tentativas de edição de registros realizadas. Tente novamente em 15 minutos."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Atualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalRegistro"
+                },
+                "example": {
+                  "id_agenda": 2,
+                  "titulo": "Conta de energia - Editada",
+                  "descricao": "Pagamento mensal de energia",
+                  "id_categoria": null,
+                  "valor_estimado": 200,
+                  "data_vencimento": "2026-12-20",
+                  "tipo": "Pagamento",
+                  "prioridade": "Alta",
+                  "status": "Concluido",
+                  "data_criacao": "2026-12-08T21:00:00-03:00",
+                  "data_atualizacao": "2026-12-08T21:05:00-03:00",
+                  "situacao": "Concluido"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos.",
+                  "erros": [
+                    {
+                      "campo": "valor_estimado",
+                      "mensagem": "\"valor_estimado\" está abaixo do mínimo permitido."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Compromisso ou categoria não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Compromisso não encontrado."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível salvar ou excluir devido a um conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id_agenda",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "example": 2
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgendaFinalEditar"
+              },
+              "example": {
+                "titulo": "Conta de energia - Editada",
+                "valor_estimado": 200,
+                "status": "Concluido"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "RF-FINAL01 — Agenda Financeira"
+        ],
+        "summary": "Excluir compromisso",
+        "description": "Exclusão definitiva de registro próprio. A confirmação é feita pela interface.",
+        "operationId": "rfFinal01ExcluirAgenda",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Muitas tentativas de exclusão de registros realizadas. Tente novamente em 15 minutos."
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Excluído, sem corpo de resposta"
+          },
+          "400": {
+            "description": "ID inválido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Compromisso inexistente ou de outro usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Compromisso não encontrado."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgendaFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível salvar ou excluir devido a um conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id_agenda",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "example": 2
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -18571,6 +19341,289 @@
           "data_atualizacao"
         ],
         "description": "Nome, valor_atual, fim do período e timestamps são gerados pelo banco. O valor gasto soma somente saídas pagas no período, da conta e/ou categoria do proprietário."
+      },
+      "AgendaFinalCriar": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "titulo",
+          "data_vencimento",
+          "tipo"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Título não vazio após remover espaços."
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000
+          },
+          "id_categoria": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true,
+            "description": "Categoria própria opcional; null remove o vínculo."
+          },
+          "valor_estimado": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 999999.99,
+            "multipleOf": 0.01,
+            "description": "Número JSON, não string; até duas casas decimais.",
+            "default": 0
+          },
+          "data_vencimento": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Data de calendário válida entre 2000-01-01 e 2100-12-31, inclusive."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Pagamento",
+              "Recebimento",
+              "Outro"
+            ]
+          },
+          "prioridade": {
+            "type": "string",
+            "enum": [
+              "Baixa",
+              "Media",
+              "Alta"
+            ],
+            "default": "Media"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pendente",
+              "Concluido"
+            ],
+            "default": "Pendente"
+          }
+        }
+      },
+      "AgendaFinalEditar": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Título não vazio após remover espaços."
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000
+          },
+          "id_categoria": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true,
+            "description": "Categoria própria opcional; null remove o vínculo."
+          },
+          "valor_estimado": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 999999.99,
+            "multipleOf": 0.01,
+            "description": "Número JSON, não string; até duas casas decimais."
+          },
+          "data_vencimento": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Data de calendário válida entre 2000-01-01 e 2100-12-31, inclusive."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Pagamento",
+              "Recebimento",
+              "Outro"
+            ]
+          },
+          "prioridade": {
+            "type": "string",
+            "enum": [
+              "Baixa",
+              "Media",
+              "Alta"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pendente",
+              "Concluido"
+            ]
+          }
+        }
+      },
+      "AgendaFinalRegistro": {
+        "type": "object",
+        "required": [
+          "id_agenda",
+          "titulo",
+          "descricao",
+          "id_categoria",
+          "valor_estimado",
+          "data_vencimento",
+          "tipo",
+          "prioridade",
+          "status",
+          "data_criacao",
+          "data_atualizacao",
+          "situacao"
+        ],
+        "properties": {
+          "id_agenda": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Título não vazio após remover espaços."
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 1000
+          },
+          "id_categoria": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647,
+            "nullable": true,
+            "description": "Categoria própria opcional; null remove o vínculo."
+          },
+          "valor_estimado": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 999999.99,
+            "multipleOf": 0.01,
+            "description": "Número JSON, não string; até duas casas decimais."
+          },
+          "data_vencimento": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Data de calendário válida entre 2000-01-01 e 2100-12-31, inclusive."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Pagamento",
+              "Recebimento",
+              "Outro"
+            ]
+          },
+          "prioridade": {
+            "type": "string",
+            "enum": [
+              "Baixa",
+              "Media",
+              "Alta"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pendente",
+              "Concluido"
+            ]
+          },
+          "data_criacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data_atualizacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "Pendente",
+              "Concluido",
+              "Vencido"
+            ],
+            "description": "Vencido quando pendente e data anterior ao dia atual em São Paulo."
+          }
+        }
+      },
+      "AgendaFinalLista": {
+        "type": "object",
+        "required": [
+          "dados",
+          "total",
+          "pagina",
+          "limite"
+        ],
+        "properties": {
+          "dados": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgendaFinalRegistro"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pagina": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "AgendaFinalErro": {
+        "type": "object",
+        "required": [
+          "mensagem"
+        ],
+        "properties": {
+          "mensagem": {
+            "type": "string"
+          },
+          "erros": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "campo",
+                "mensagem"
+              ],
+              "properties": {
+                "campo": {
+                  "type": "string"
+                },
+                "mensagem": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

@@ -1,0 +1,43 @@
+#agenda-loading { padding: 24px; text-align: center; }
+.agenda-page { width: 100%; max-width: 1500px; margin: 0 auto; }
+.ag-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.ag-heading h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+.ag-heading p, .ag-hint { color: var(--texto-suave); margin-top: 5px; }
+.ag-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 12px; }
+.ag-summary article, .ag-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 20px; box-shadow: var(--sombra); min-width: 0; }
+.ag-summary span { color: var(--texto-suave); font-size: .85rem; display: block; }
+.ag-summary strong { display: block; font-size: 1.5rem; margin-top: 8px; overflow-wrap: anywhere; }
+.ag-card h3 { font-size: 1.05rem; margin-bottom: 12px; }
+.ag-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.ag-filter-fields { grid-template-columns: repeat(auto-fit,minmax(min(140px,100%),1fr)); }
+.ag-wide { grid-column: 1/-1; }
+.ag-fields label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 600; min-width: 0; }
+.ag-fields input, .ag-fields select, .ag-fields textarea { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--borda-forte); background: var(--superficie); color: var(--texto); border-radius: 9px; padding: 10px; font: inherit; font-weight: 400; }
+.ag-fields textarea { resize: vertical; }
+.agenda-page button, #ag-dialog button, #ag-delete-dialog button { border: 1px solid var(--borda-forte); border-radius: 9px; padding: 9px 13px; background: var(--superficie); color: var(--texto); cursor: pointer; font-weight: 600; width: auto; min-height: 36px; }
+.agenda-page .ag-primary, #ag-dialog .ag-primary { background: var(--primaria-escura); color: white; border-color: var(--primaria-escura); }
+#ag-delete-dialog .ag-danger { background: var(--erro); color: white; border-color: var(--erro); }
+.agenda-page button:disabled, #ag-dialog button:disabled, #ag-delete-dialog button:disabled { opacity: .5; cursor: not-allowed; }
+.agenda-page button:focus-visible, #ag-dialog :focus-visible, #ag-delete-dialog :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.ag-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ag-table-wrap { overflow-x: auto; margin-top: 8px; }
+.ag-table-wrap table { border-collapse: collapse; width: 100%; min-width: 700px; text-align: left; }
+.ag-table-wrap th, .ag-table-wrap td { padding: 12px 8px; border-bottom: 1px solid var(--borda); vertical-align: middle; text-align: left; }
+.ag-table-wrap th { color: var(--texto-suave); font-size: .78rem; background: var(--fundo); }
+.ag-table-wrap td { font-size: .9rem; overflow-wrap: anywhere; }
+.ag-table-wrap td:first-child { max-width: 280px; }
+.ag-table-wrap small { display: block; margin-top: 5px; color: var(--texto-suave); }
+.ag-table-wrap button { margin: 2px; font-size: .8rem; }
+.ag-status { display: inline-block; border-radius: 20px; padding: 5px 9px; background: var(--aviso-suave); color: var(--aviso); font-size: .78rem; font-weight: 600; }
+.ag-status[data-status="Concluido"] { background: var(--sucesso-suave); color: var(--sucesso); }
+.ag-status[data-status="Vencido"] { background: var(--erro-suave); color: var(--erro); }
+.ag-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 12px; margin-top: 16px; }
+#ag-count, #ag-page { color: var(--texto-suave); font-size: .85rem; }
+#ag-empty { padding: 14px; color: var(--texto-suave); }
+#ag-message, #ag-form-error, #ag-delete-error { padding: 12px; border-radius: 9px; background: var(--sucesso-suave); color: var(--sucesso); }
+#ag-message[data-error="true"], #ag-form-error, #ag-delete-error { background: var(--erro-suave); color: var(--erro); }
+#ag-dialog, #ag-delete-dialog { position: fixed; margin: auto; inset: 0; max-height: 90dvh; overflow: auto; width: min(620px, calc(100% - 24px)); border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px; color: var(--texto); background: var(--superficie); box-shadow: var(--sombra-flutuante); }
+#ag-delete-dialog { max-width: 440px; }
+#ag-dialog::backdrop, #ag-delete-dialog::backdrop { background: rgba(10,25,18,.45); }
+#ag-dialog .ag-fields, #ag-form-error, #ag-delete-error, #ag-delete-dialog p { margin-top: 14px; }
+@media(max-width: 600px) { #ag-dialog, #ag-delete-dialog, .ag-card { padding: 14px; } #ag-dialog .ag-fields { grid-template-columns: 1fr; } .ag-pagination { justify-content: center; } }
