@@ -1,6 +1,6 @@
 # RF-FINAL01: Gerenciar Agenda Financeira
 
-> Versão de trabalho — 08/12/2026. Validação local com Supabase online; publicação e revisão final pendentes. Guia LAB III v16.3 (15/10/2026).
+> Atualização de fechamento — 09/12/2026. Aplicação publicada no Render e consulta e gravação online comprovadas. Guia LAB III v16.3 (15/10/2026). Pendências acadêmicas e testes complementares explicitados abaixo.
 
 ## 1. Identificação
 
@@ -13,8 +13,8 @@
 - **Ineditismo:** não há documento específico da Agenda entre RF-002 e RF-009 no ZIP original examinado, mas o README já menciona agenda no escopo e havia uma tabela preparada. Confirmar no cronograma/Kanban e histórico de entregas que o requisito completo nunca foi entregue. Número do grupo ainda a confirmar.
 
 ### a) URL da aplicação (Deploy Online)
-- **Deploy:** PENDENTE — substituir pela URL pública efetiva do novo Render com `/tela-principal/agenda`.
-- **Plataforma planejada:** Render.
+- **URL pública:** https://cashland-final.onrender.com/tela-principal/agenda
+- **Plataforma:** Render, serviço independente no plano gratuito; o primeiro acesso após inatividade pode demorar.
 - **Roteiro:** acessar o login na mesma origem e usar conta exclusiva de demonstração; encaminhar credenciais de teste ao professor por meio autorizado, sem comitar senhas.
 - **Ambiente de validação local (não atende ao deploy final):** `http://localhost:3000/tela-principal/agenda`.
 
@@ -27,7 +27,7 @@
 ### c) Link do GitHub
 - **Repositório:** https://github.com/pedrohfbarros/CashLand-Final
 - **Branch principal:** `main`; desenvolvimento em `feature/rf-final01-agenda-financeira`.
-- **Visibilidade:** privado durante desenvolvimento; publicação e merge pendentes.
+- **Visibilidade:** repositório privado até conclusão da auditoria. Requisito integrado à main (merge `7b75ab2`); publicação do GitHub pendente.
 
 ## 2. Descrição e atores
 
@@ -125,11 +125,11 @@ Usuário seleciona Excluir; o diálogo apresenta o compromisso. Cancelar fecha s
 | RNF02 | Controle de acesso em todas as operações, inclusive manipulação de IDs | Cenários manuais de IDOR e sessão ausente aprovados |
 | RNF03 | Mensagens claras em português, estados vazio, carregando, preenchido, erro e sucesso | Implementados no JS; vazio, preenchido e sucesso observados; erro/carregando a evidenciar visualmente |
 | RNF04 | Persistência online e integridade referencial | CRUD com Supabase real aprovado; recriação do DDL pendente |
-| RNF05 | API documentada em OpenAPI 3.0 e código versionado | JSON e UI locais validados; Editor, deploy e merge pendentes |
+| RNF05 | API documentada em OpenAPI 3.0 e código versionado | JSON e UI locais e online validados; merge concluído; Swagger Editor externo pendente |
 
 ## 4. Protótipo funcional
 
-**Execução:** `npm ci`, configurar `.env` local conforme `.env.example`, preparar banco Supabase conforme DDLs e executar `npm start`. Não distribuir o `.env`. Para a entrega, usar URL pública do Tópico 1, após publicação.
+**Execução:** `npm ci`, configurar `.env` local conforme `.env.example`, preparar banco Supabase conforme DDLs e executar `npm start`. Não distribuir o `.env`. Para a entrega, usar a URL pública do Tópico 1.
 
 | Operação | Método | Endpoint | Respostas principais |
 |---|---|---|---|
@@ -139,7 +139,7 @@ Usuário seleciona Excluir; o diálogo apresenta o compromisso. Cancelar fecha s
 | Update | PATCH | /api/agenda/{id_agenda} | 200, 400, 401, 404 |
 | Delete | DELETE | /api/agenda/{id_agenda} | 204, 401, 404 |
 
-**Swagger obrigatório:** [docs/api/swagger.json](../api/swagger.json). UI local `/api-docs`. O contrato usa CookieAuth, pois o backend recebe JWT exclusivamente no cookie `token`. PATCH parcial é permitido pelo guia. Exemplos e demais respostas no JSON. O guia pede BearerAuth; declarar Bearer inexistente seria incorreto. Confirmar aceitação do CookieAuth com o professor ou implementar e testar suporte real antes de declarar Bearer.
+**Swagger obrigatório:** [docs/api/swagger.json](../api/swagger.json). UI online: https://cashland-final.onrender.com/api-docs. UI local `/api-docs`. O contrato usa CookieAuth, pois o backend recebe JWT exclusivamente no cookie `token`. PATCH parcial é permitido pelo guia. Exemplos e demais respostas no JSON. O guia pede BearerAuth; declarar Bearer inexistente seria incorreto. Confirmar aceitação do CookieAuth com o professor ou implementar e testar suporte real antes de declarar Bearer.
 
 ### Estrutura de artefatos
 - `docs/requisitos/RF-FINAL01-Agenda-Financeira.md` — este documento.
@@ -150,7 +150,7 @@ Usuário seleciona Excluir; o diálogo apresenta o compromisso. Cancelar fecha s
 - `tests/agenda-datas.test.js` — 11 testes de datas e intervalo.
 
 ### Evidências e resultados em 08/12/2026
-As imagens abaixo são capturas reais de execução local com banco online; não demonstram deploy público. Relatórios e imagens completas permanecem no pacote privado de evidências V04.
+As evidências locais registram os testes com Supabase online. A evidência adicional de publicação registra a execução real no Render.
 
 | Teste | Resultado observado | Evidência |
 |---|---|---|
@@ -169,7 +169,20 @@ As imagens abaixo são capturas reais de execução local com banco online; não
 
 **Regressão após Swagger:** 193 aprovados, zero falhas, duração aproximada 4,91 s. O log anuncia que a suíte IDOR E2E original exige banco separado e não foi executada, apesar de o contador resumido indicar zero skipped. Não confundir essa duração com desempenho da aplicação.
 
-**Pendências de qualidade antes da entrega:** validar cadastro de data fora do intervalo pela interface, todos os controles em mobile e 320/768/1024+, paginação com 11+ registros, recarregar e comprovar persistência, captura dos estados de erro/carregando e bordas verde/vermelha dos campos (não há regra específica no CSS do requisito). Executar Swagger Editor e teste ponta a ponta no deploy. Revisar o erro histórico 404 de metas e função calcular_vencimento, que são da base original.
+**Pendências de qualidade antes da entrega:** validar cadastro de data fora do intervalo pela interface, todos os controles em mobile e 320/768/1024+, paginação com 11+ registros, recarregar e comprovar persistência, captura dos estados de erro/carregando e bordas verde/vermelha dos campos (não há regra específica no CSS do requisito). Executar Swagger Editor e teste ponta a ponta no deploy. O retorno 404 de metas foi confirmado como lista vazia (Nenhuma meta encontrada); a função calcular_vencimento da base original ainda requer revisão.
+
+
+### Evidência complementar — ambiente publicado (09/12/2026)
+
+- URL: https://cashland-final.onrender.com/tela-principal/agenda.
+- Deploy inicial do commit `277df8b`: build aprovado, Node.js 24.14.0, conexão com Supabase confirmada nos logs.
+- Cadastro de Pagamento de Internet de R$ 120,00 confirmado pela mensagem de sucesso; três compromissos pendentes e R$ 300,00 em pagamentos em aberto na página.
+- Swagger online: https://cashland-final.onrender.com/api-docs; carregamento das seções dos dois requisitos observado.
+- A imagem comprova a operação e atualização da tela, não todo o CRUD online nem recarregamento posterior.
+
+![Validação online do RF-FINAL01](evidencias/RF-FINAL01/render-validacao.webp)
+
+**Regressão mais recente:** [222 aprovações e zero falhas](evidencias/regressao-final-222.md), incluindo teste da correção administrativa de exposição de dados, em ambiente local simulado. E2E original com banco separado não executado.
 
 ## 5. Arquitetura e decisões
 
@@ -273,7 +286,7 @@ O navegador envia JSON ao endpoint local na mesma origem. O Express aplica audit
 - [ ] Testar pendências da interface e segurança apontadas acima.
 - [ ] Validar Swagger no Editor e confirmar divergência CookieAuth/BearerAuth com professor.
 - [ ] Validar DDL em ambiente separado, sem executar no banco atual.
-- [ ] Revisar segredos e informações pessoais; disponibilizar repositório público e realizar merge.
-- [ ] Publicar Render, confirmar URLs e acesso de leitura ao banco para o professor, disponibilizar conta de teste por canal autorizado.
-- [ ] Executar roteiro CRUD em janela anônima na URL pública; atualizar Tópicos 1 e 4 e evidências.
+- [ ] Concluir revisão de segredos e informações pessoais; disponibilizar repositório público. Merge já realizado.
+- [ ] Render publicado e URLs confirmadas; conceder leitura ao professor e disponibilizar conta de teste por canal autorizado.
+- [ ] Completar roteiro CRUD em janela anônima na URL pública; consulta e cadastro online confirmados; Tópicos 1 e 4 atualizados.
 - [ ] Consolidar com RF-FINAL02 e gerar GRUPO-[99]-AVALIACAO-FINAL.zip com número real do grupo.

@@ -1,6 +1,6 @@
 # RF-FINAL02: Gerenciar Patrimônio Pessoal
 
-> Versão de trabalho — 09/12/2026. Guia LAB III v16.3 (15/10/2026). Implementação local com banco online; publicação, revisão de segurança do repositório e validações complementares pendentes.
+> Atualização de fechamento — 09/12/2026. Aplicação publicada no Render e consulta e gravação online comprovadas. Guia LAB III v16.3 (15/10/2026). Pendências acadêmicas e testes complementares explicitados abaixo.
 
 ## 1. Identificação
 
@@ -13,8 +13,8 @@
 - **Ineditismo:** a consulta inicial das tabelas e a revisão do código original não identificaram módulo de patrimônio. Confirmar com Kanban e histórico das entregas; número do grupo pendente.
 
 ### a) URL da aplicação (Deploy Online)
-- **URL pública:** PENDENTE — preencher com o endereço efetivo do Render seguido de `/tela-principal/patrimonio`.
-- **Plataforma planejada:** Render.
+- **URL pública:** https://cashland-final.onrender.com/tela-principal/patrimonio
+- **Plataforma:** Render, serviço independente no plano gratuito; o primeiro acesso após inatividade pode demorar.
 - **Acesso:** login com conta exclusiva de demonstração; fornecer credenciais ao professor por canal autorizado, sem comitar senhas.
 - **Ambiente local (não atende ao requisito de publicação):** `http://localhost:3000/tela-principal/patrimonio`.
 
@@ -27,7 +27,7 @@
 ### c) Link do GitHub
 - **Repositório:** https://github.com/pedrohfbarros/CashLand-Final
 - **Branch principal:** `main`; desenvolvimento em `feature/rf-final02-patrimonio-pessoal`.
-- **Visibilidade:** privado durante desenvolvimento; tornar público somente após revisão de segredos e dados pessoais. Merge do RF-FINAL02 pendente.
+- **Visibilidade:** repositório privado até conclusão da auditoria. Requisito integrado à main (merge `277df8b`); publicação do GitHub pendente.
 
 ## 2. Descrição e atores
 
@@ -136,7 +136,7 @@ Não há interface administrativa específica para bens de terceiros. O service_
 
 ## 4. Protótipo funcional
 
-**URL pública:** pendente (ver T1). O CRUD funciona localmente com Supabase online. O guia atribui 60% da nota ao tópico e exige aplicação online, banco online e repositório público sem segredos.
+**URL pública:** https://cashland-final.onrender.com/tela-principal/patrimonio. O CRUD foi testado localmente com Supabase online; consulta e edição confirmadas também no Render. O guia atribui 60% da nota ao tópico e exige aplicação online, banco online e repositório público sem segredos.
 
 ### Artefatos
 - Interface: `src/rf-final02/index.html`, `app.js`, `style.css`.
@@ -199,6 +199,19 @@ Cadastro, edição, filtros, validações e cancelamento/exclusão pela interfac
 7. Conferir persistência após recarga e nova sessão; verificar responsividade e paginação com mais de dez registros.
 8. Conferir estrutura do GitHub, DDL, Swagger e evidências; executar operações no ambiente publicado.
 
+
+### Evidência complementar — ambiente publicado (09/12/2026)
+
+- URL: https://cashland-final.onrender.com/tela-principal/patrimonio.
+- Deploy inicial do commit `277df8b`: build aprovado, Node.js 24.14.0, conexão com Supabase confirmada nos logs.
+- Edição do Apartamento confirmada pela mensagem de sucesso; aquisição R$ 250.000,00, valor atual R$ 320.000,00 e variação +R$ 70.000,00 (+28%).
+- Swagger online: https://cashland-final.onrender.com/api-docs; carregamento das seções dos dois requisitos observado.
+- A imagem comprova a operação e atualização da tela, não todo o CRUD online nem recarregamento posterior.
+
+![Validação online do RF-FINAL02](evidencias/RF-FINAL02/render-validacao.webp)
+
+**Regressão mais recente:** [222 aprovações e zero falhas](evidencias/regressao-final-222.md), incluindo teste da correção administrativa de exposição de dados, em ambiente local simulado. E2E original com banco separado não executado.
+
 ## 5. Arquitetura e decisões
 
 ### Diagrama de componentes
@@ -254,7 +267,7 @@ FK com ON DELETE CASCADE; índices compostos (id_usuario,tipo) e (id_usuario,dat
 | ADR08 | Documentar OpenAPI e DDL versionados, sem credenciais | Reprodução e inspeção; manter duas cópias do Swagger sincronizadas |
 | ADR09 | Caminho estático baseado em import.meta.url antes das rotas de páginas | Corrige indisponibilidade de JS/CSS, independente do diretório de execução |
 
-Fluxo: usuário → formulário → fetch → rota → middlewares → controller → cliente Supabase → PostgreSQL → resposta JSON → atualização da interface. Não há acesso direto do navegador à chave privilegiada do banco. O resumo é calculado no servidor de banco por RPC, usando exclusivamente o ID autenticado. Render é a plataforma planejada, não um deploy já realizado.
+Fluxo: usuário → formulário → fetch → rota → middlewares → controller → cliente Supabase → PostgreSQL → resposta JSON → atualização da interface. Não há acesso direto do navegador à chave privilegiada do banco. O resumo é calculado no servidor de banco por RPC, usando exclusivamente o ID autenticado. O Render hospeda o backend e a interface e se conecta ao Supabase independente; deploy confirmado pelos logs de 09/12/2026.
 
 ## 6. Segurança OWASP
 
@@ -286,7 +299,7 @@ Fluxo: usuário → formulário → fetch → rota → middlewares → controlle
 ### Limitações e checklist final
 - Teste E2E original exige Supabase de teste separado e não foi executado; o log mostra a marcação de não execução apesar do resumo de 221 aprovações.
 - Retestar edição de dois bens distintos, paginação real, estados de erro, bordas de validação e resoluções 320/400/768px.
-- Confirmar resposta do 404 legado /usuario/listar-metas: código original retorna 404 com Nenhuma meta encontrada quando a lista é vazia; verificar corpo real antes de classificar como defeito.
+- Retorno 404 legado /usuario/listar-metas confirmado como Nenhuma meta encontrada, comportamento original para lista vazia.
 - Validar Swagger Editor, DDL em ambiente limpo e aceitação do CookieAuth pelo professor; não inventar suporte a Bearer.
-- Revisar stash (.env.example e CODEOWNERS), histórico, imagens e credenciais antes de publicar.
-- Atualizar identificação, ineditismo, Kanban, número do grupo, links públicos e acesso do professor; testar ambos os requisitos no Render antes da entrega final.
+- Stash revisado e ajustes locais preparados; concluir auditoria de imagens, credenciais e histórico antes de publicar.
+- Confirmar ineditismo, Kanban, número do grupo e acesso do professor; completar testes online ainda não evidenciados. Identificação e links do Render atualizados.
