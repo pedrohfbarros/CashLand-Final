@@ -1,0 +1,3 @@
+id_patrimonio,id_usuario,nome,tipo,data_aquisicao,valor_aquisicao,valor_atual,variacao,data_criacao,data_atualizacao
+1,1,Apartamento,Imovel,2024-05-10,250000.00,300000.00,50000.00,2026-12-09 02:47:49.759189+00,2026-12-09 02:47:49.759189+00
+2,1,Automóvel,Veiculo,2025-03-15,80000.00,75000.00,-5000.00,2026-12-09 02:48:08.759863+00,2026-12-09 02:48:08.759863+00

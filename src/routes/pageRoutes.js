@@ -156,4 +156,9 @@ router.get('/tela-principal/agenda', (req, res) => {
     res.sendFile(path.join(__dirname, '../rf-final01/index.html'));
 });
 
+// RF-FINAL02 - Patrimônio Pessoal
+router.get('/tela-principal/patrimonio', (req, res) => {
+    res.sendFile(path.join(__dirname, '../rf-final02/index.html'));
+});
+
 export default router;
