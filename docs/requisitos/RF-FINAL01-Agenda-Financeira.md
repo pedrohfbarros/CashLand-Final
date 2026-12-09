@@ -10,7 +10,7 @@
 - **Prioridade proposta:** Alta
 - **Complexidade proposta:** 8 story points (estimativa a confirmar no Kanban)
 - **Responsável pela entrega final:** Pedro Henrique Ferreira Barros. A base do sistema é trabalho coletivo do grupo CashLand; preservar os créditos no README.
-- **Ineditismo:** não há documento específico da Agenda entre RF-002 e RF-009 no ZIP original examinado, mas o README já menciona agenda no escopo e havia uma tabela preparada. Confirmar no cronograma/Kanban e histórico de entregas que o requisito completo nunca foi entregue. Número do grupo ainda a confirmar.
+- **Ineditismo:** não há documento específico da Agenda entre RF-002 e RF-009 no ZIP original examinado, mas o README já menciona agenda no escopo e havia uma tabela preparada. Confirmar no cronograma/Kanban e histórico de entregas que o requisito completo nunca foi entregue. Entrega individual identificada pelo nome completo do aluno; nomenclatura do ZIP sujeita à orientação da atividade.
 
 ### a) URL da aplicação (Deploy Online)
 - **URL pública:** https://cashland-final.onrender.com/tela-principal/agenda
@@ -22,7 +22,7 @@
 - **BD:** PostgreSQL (Supabase), projeto cashland-final.
 - **Link:** https://supabase.com/dashboard/project/llgyvjpsizsfhnvowvvp (conferir referência no painel).
 - **Tabela principal:** `public.agenda_financeira`.
-- **Acesso:** conceder acesso de leitura ao professor conforme guia, sem expor chaves nem conceder administração desnecessária. Pendente.
+- **Acesso de leitura do professor:** perfil PostgreSQL `professor_leitura`, sem acesso à tabela de usuários e sem permissões de escrita nas views avaliadas. A conexão direta externa com certificado SSL validado foi aprovada em 09/12/2026, retornando 3 compromissos e 1 bem de demonstração. O Session Pooler rejeitou a autenticação; utilizar a conexão direta (requer conectividade IPv6). A senha será entregue privadamente; a aceitação dessa modalidade pelo professor e o acesso pela rede dele não foram confirmados. Consultar [instruções de acesso](ACESSO-AVALIACAO.md).
 
 ### c) Link do GitHub
 - **Repositório:** https://github.com/pedrohfbarros/CashLand-Final
@@ -282,11 +282,12 @@ O navegador envia JSON ao endpoint local na mesma origem. O Express aplica audit
 
 ## Checklist de fechamento (não considerar concluído até validar)
 - [ ] Confirmar ineditismo e atualizar cronograma/Kanban, prioridade e story points.
-- [ ] Confirmar número do grupo e autoria/créditos.
+- [x] Identificar aluno e preservar autoria/créditos no README. Nome do ZIP sujeito à orientação da atividade.
 - [ ] Testar pendências da interface e segurança apontadas acima.
 - [ ] Validar Swagger no Editor e confirmar divergência CookieAuth/BearerAuth com professor.
 - [ ] Validar DDL em ambiente separado, sem executar no banco atual.
 - [ ] Concluir revisão de segredos e informações pessoais; disponibilizar repositório público. Merge já realizado.
-- [ ] Render publicado e URLs confirmadas; conceder leitura ao professor e disponibilizar conta de teste por canal autorizado.
+- [x] Render publicado e URLs confirmadas; perfil de leitura criado e conexão direta validada.
+- [ ] Entregar credenciais ao professor por canal privado e confirmar aceitação da modalidade.
 - [ ] Completar roteiro CRUD em janela anônima na URL pública; consulta e cadastro online confirmados; Tópicos 1 e 4 atualizados.
-- [ ] Consolidar com RF-FINAL02 e gerar GRUPO-[99]-AVALIACAO-FINAL.zip com número real do grupo.
+- [ ] Consolidar com RF-FINAL02 e gerar o ZIP de entrega individual conforme a nomenclatura aceita na atividade.

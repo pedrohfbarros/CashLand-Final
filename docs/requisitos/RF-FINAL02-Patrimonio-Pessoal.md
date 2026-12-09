@@ -10,7 +10,7 @@
 - **Prioridade proposta:** Alta
 - **Complexidade proposta:** 8 story points (confirmar no Kanban).
 - **Responsável pela entrega:** Pedro Henrique Ferreira Barros. A base CashLand é trabalho coletivo; preservar a autoria original.
-- **Ineditismo:** a consulta inicial das tabelas e a revisão do código original não identificaram módulo de patrimônio. Confirmar com Kanban e histórico das entregas; número do grupo pendente.
+- **Ineditismo:** a consulta inicial das tabelas e a revisão do código original não identificaram módulo de patrimônio. Confirmar com Kanban e histórico das entregas; entrega individual identificada pelo nome completo do aluno; nomenclatura do ZIP sujeita à orientação da atividade.
 
 ### a) URL da aplicação (Deploy Online)
 - **URL pública:** https://cashland-final.onrender.com/tela-principal/patrimonio
@@ -22,7 +22,7 @@
 - **BD:** PostgreSQL no Supabase, projeto cashland-final.
 - **Link:** https://supabase.com/dashboard/project/llgyvjpsizsfhnvowvvp (conferir no painel).
 - **Tabela:** `public.patrimonio_pessoal`; função `public.resumo_patrimonio_pessoal(integer)`.
-- **Acesso de leitura do professor:** pendente; usar mecanismo autorizado e de menor privilégio, sem distribuir a chave service_role.
+- **Acesso de leitura do professor:** perfil PostgreSQL `professor_leitura`, sem acesso à tabela de usuários e sem permissões de escrita nas views avaliadas. A conexão direta externa com certificado SSL validado foi aprovada em 09/12/2026, retornando 3 compromissos e 1 bem de demonstração. O Session Pooler rejeitou a autenticação; utilizar a conexão direta (requer conectividade IPv6). A senha será entregue privadamente; a aceitação dessa modalidade pelo professor e o acesso pela rede dele não foram confirmados. Consultar [instruções de acesso](ACESSO-AVALIACAO.md).
 
 ### c) Link do GitHub
 - **Repositório:** https://github.com/pedrohfbarros/CashLand-Final
@@ -297,9 +297,9 @@ Fluxo: usuário → formulário → fetch → rota → middlewares → controlle
 **Teste:** na branch anterior, git ls-files não retornou .env/seeds e busca por padrões de credenciais não retornou arquivos. RLS do patrimônio confirmado no CSV. Repetir inspeção dos arquivos atuais e histórico antes de publicar o repositório. Nenhuma credencial deve ser incluída na documentação.
 
 ### Limitações e checklist final
-- Teste E2E original exige Supabase de teste separado e não foi executado; o log mostra a marcação de não execução apesar do resumo de 221 aprovações.
+- Teste E2E original exige Supabase de teste separado e não foi executado; o log mostra a marcação de não execução apesar do resumo da regressão original; na última execução foram 222 aprovações e zero falhas.
 - Retestar edição de dois bens distintos, paginação real, estados de erro, bordas de validação e resoluções 320/400/768px.
 - Retorno 404 legado /usuario/listar-metas confirmado como Nenhuma meta encontrada, comportamento original para lista vazia.
 - Validar Swagger Editor, DDL em ambiente limpo e aceitação do CookieAuth pelo professor; não inventar suporte a Bearer.
-- Stash revisado e ajustes locais preparados; concluir auditoria de imagens, credenciais e histórico antes de publicar.
-- Confirmar ineditismo, Kanban, número do grupo e acesso do professor; completar testes online ainda não evidenciados. Identificação e links do Render atualizados.
+- Stash revisado, ajustes integrados à main (58cb44c); conferir autorização e revisão final do histórico antes de publicar.
+- Confirmar ineditismo e Kanban; transmitir credenciais ao professor privadamente e confirmar aceitação da modalidade; completar testes online ainda não evidenciados. Identificação e links do Render atualizados.
