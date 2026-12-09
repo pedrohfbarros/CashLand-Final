@@ -23,6 +23,7 @@ import adminMetasRoutes from './routes/adminMetasRoutes.js';
 import orcamentosRoutes from './routes/orcamentosRoutes.js';
 import adminOrcamentosRoutes from './routes/adminOrcamentosRoutes.js';
 import agendaRoutes from './routes/agendaRoutes.js';
+import patrimonioRoutes from './routes/patrimonioRoutes.js';
 
 
 // Array com as CORS local
@@ -56,6 +57,11 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
     }
 }));
 
+// Arquivos estaticos do RF-FINAL02
+app.use('/rf-final02', Express.static(
+    fileURLToPath(new URL('./rf-final02/', import.meta.url))
+));
+
 app.use('/', pageRoutes);
 
 app.use(Express.static(path.join(__dirname, 'public')));
@@ -78,6 +84,8 @@ app.use('/admin', adminTransacoesRoutes);
 app.use('/admin', adminMetasRoutes);
 app.use('/admin', adminOrcamentosRoutes);
 app.use('/api/agenda', agendaRoutes);
+app.use('/api/patrimonio', patrimonioRoutes);
+
 
 // IMPORTANTE: Ultima rota do sistema para redirecionar em caso de rota não existir
 app.use((req, res) => {

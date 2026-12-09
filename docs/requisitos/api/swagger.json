@@ -36,6 +36,10 @@
     {
       "name": "RF-FINAL01 — Agenda Financeira",
       "description": "Gerenciamento de compromissos financeiros do usuário autenticado."
+    },
+    {
+      "name": "RF-FINAL02 — Patrimônio Pessoal",
+      "description": "Gerenciamento dos bens patrimoniais do usuário autenticado, sem movimentar saldos de contas."
     }
   ],
   "paths": {
@@ -15524,6 +15528,761 @@
           }
         ]
       }
+    },
+    "/api/patrimonio": {
+      "post": {
+        "tags": [
+          "RF-FINAL02 — Patrimônio Pessoal"
+        ],
+        "summary": "Cadastrar bem",
+        "description": "Proprietário obtido exclusivamente da sessão. Não altera contas financeiras.",
+        "operationId": "rfFinal02Criar",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Bem cadastrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalRegistro"
+                },
+                "example": {
+                  "id_patrimonio": 1,
+                  "nome": "Apartamento",
+                  "tipo": "Imovel",
+                  "descricao": "Imóvel residencial de teste",
+                  "data_aquisicao": "2024-05-10",
+                  "valor_aquisicao": 250000,
+                  "valor_atual": 320000,
+                  "data_criacao": "2026-12-09T02:47:49Z",
+                  "data_atualizacao": "2026-12-09T02:52:14Z",
+                  "variacao": 70000,
+                  "variacao_percentual": 28
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos, quando enviado.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatrimonioFinalCriar"
+              },
+              "example": {
+                "nome": "Apartamento",
+                "tipo": "Imovel",
+                "descricao": "Imóvel residencial de teste",
+                "data_aquisicao": "2024-05-10",
+                "valor_aquisicao": 250000,
+                "valor_atual": 320000
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "RF-FINAL02 — Patrimônio Pessoal"
+        ],
+        "summary": "Listar bens",
+        "description": "Somente bens próprios. Ordenação por nome e ID; filtros combináveis.",
+        "operationId": "rfFinal02Listar",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista paginada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalLista"
+                },
+                "example": {
+                  "dados": [
+                    {
+                      "id_patrimonio": 1,
+                      "nome": "Apartamento",
+                      "tipo": "Imovel",
+                      "descricao": "Imóvel residencial de teste",
+                      "data_aquisicao": "2024-05-10",
+                      "valor_aquisicao": 250000,
+                      "valor_atual": 320000,
+                      "data_criacao": "2026-12-09T02:47:49Z",
+                      "data_atualizacao": "2026-12-09T02:52:14Z",
+                      "variacao": 70000,
+                      "variacao_percentual": 28
+                    }
+                  ],
+                  "total": 1,
+                  "pagina": 1,
+                  "limite": 50
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos, quando enviado.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Imovel",
+                "Veiculo",
+                "Investimento",
+                "Equipamento",
+                "Outros"
+              ]
+            },
+            "example": "Imovel"
+          },
+          {
+            "name": "pesquisa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "Pesquisa parcial por nome, sem distinção de maiúsculas e minúsculas."
+            },
+            "example": "Apartamento"
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            },
+            "example": 50
+          }
+        ]
+      }
+    },
+    "/api/patrimonio/resumo": {
+      "get": {
+        "tags": [
+          "RF-FINAL02 — Patrimônio Pessoal"
+        ],
+        "summary": "Consultar resumo patrimonial",
+        "description": "Agrega todos os bens do usuário autenticado, independentemente da paginação e dos filtros.",
+        "operationId": "rfFinal02Resumo",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicadores patrimoniais",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalResumo"
+                },
+                "example": {
+                  "total_bens": 1,
+                  "valor_aquisicao": 250000,
+                  "valor_atual": 320000,
+                  "variacao": 70000,
+                  "variacao_percentual": 28
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos, quando enviado.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Conflito de dados."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/patrimonio/{id_patrimonio}": {
+      "get": {
+        "tags": [
+          "RF-FINAL02 — Patrimônio Pessoal"
+        ],
+        "summary": "Consultar bem",
+        "description": "Consulta por ID limitada ao proprietário.",
+        "operationId": "rfFinal02Detalhar",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bem encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalRegistro"
+                },
+                "example": {
+                  "id_patrimonio": 1,
+                  "nome": "Apartamento",
+                  "tipo": "Imovel",
+                  "descricao": "Imóvel residencial de teste",
+                  "data_aquisicao": "2024-05-10",
+                  "valor_aquisicao": 250000,
+                  "valor_atual": 320000,
+                  "data_criacao": "2026-12-09T02:47:49Z",
+                  "data_atualizacao": "2026-12-09T02:52:14Z",
+                  "variacao": 70000,
+                  "variacao_percentual": 28
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos, quando enviado.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bem inexistente ou pertencente a outro usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Bem patrimonial não encontrado."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id_patrimonio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "example": 1
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "RF-FINAL02 — Patrimônio Pessoal"
+        ],
+        "summary": "Editar bem",
+        "description": "Atualização parcial de bem próprio; não aceita alteração do proprietário.",
+        "operationId": "rfFinal02Editar",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bem atualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalRegistro"
+                },
+                "example": {
+                  "id_patrimonio": 1,
+                  "nome": "Apartamento",
+                  "tipo": "Imovel",
+                  "descricao": "Imóvel residencial de teste",
+                  "data_aquisicao": "2024-05-10",
+                  "valor_aquisicao": 250000,
+                  "valor_atual": 320000,
+                  "data_criacao": "2026-12-09T02:47:49Z",
+                  "data_atualizacao": "2026-12-09T02:52:14Z",
+                  "variacao": 70000,
+                  "variacao_percentual": 28
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos, quando enviado.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bem inexistente ou pertencente a outro usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Bem patrimonial não encontrado."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id_patrimonio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatrimonioFinalEditar"
+              },
+              "example": {
+                "valor_atual": 320000
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "RF-FINAL02 — Patrimônio Pessoal"
+        ],
+        "summary": "Excluir bem",
+        "description": "Exclusão de bem próprio. A interface solicita confirmação.",
+        "operationId": "rfFinal02Excluir",
+        "security": [
+          {
+            "CookieAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Bem excluído, sem corpo de resposta"
+          },
+          "401": {
+            "description": "Sessão ausente ou inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não autenticado"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de requisições excedido",
+            "headers": {
+              "Retry-After": {
+                "description": "Tempo de espera em segundos, quando enviado.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Falha interna",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Não foi possível concluir a operação. Tente novamente mais tarde."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados ou parâmetros inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Dados inválidos."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Bem inexistente ou pertencente a outro usuário",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Bem patrimonial não encontrado."
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito de integridade",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatrimonioFinalErro"
+                },
+                "example": {
+                  "mensagem": "Conflito de dados."
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id_patrimonio",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "example": 1
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -19597,6 +20356,276 @@
         }
       },
       "AgendaFinalErro": {
+        "type": "object",
+        "required": [
+          "mensagem"
+        ],
+        "properties": {
+          "mensagem": {
+            "type": "string"
+          },
+          "erros": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "campo",
+                "mensagem"
+              ],
+              "properties": {
+                "campo": {
+                  "type": "string"
+                },
+                "mensagem": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "PatrimonioFinalCriar": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nome",
+          "tipo",
+          "data_aquisicao",
+          "valor_aquisicao",
+          "valor_atual"
+        ],
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Nome não vazio após remoção de espaços."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Imovel",
+              "Veiculo",
+              "Investimento",
+              "Equipamento",
+              "Outros"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "data_aquisicao": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Data válida de 1900-01-01 até o dia atual em America/Sao_Paulo."
+          },
+          "valor_aquisicao": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999999999.99,
+            "multipleOf": 0.01
+          },
+          "valor_atual": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999999999.99,
+            "multipleOf": 0.01
+          }
+        }
+      },
+      "PatrimonioFinalEditar": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Nome não vazio após remoção de espaços."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Imovel",
+              "Veiculo",
+              "Investimento",
+              "Equipamento",
+              "Outros"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "data_aquisicao": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Data válida de 1900-01-01 até o dia atual em America/Sao_Paulo."
+          },
+          "valor_aquisicao": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999999999.99,
+            "multipleOf": 0.01
+          },
+          "valor_atual": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999999999.99,
+            "multipleOf": 0.01
+          }
+        }
+      },
+      "PatrimonioFinalRegistro": {
+        "type": "object",
+        "required": [
+          "id_patrimonio",
+          "nome",
+          "tipo",
+          "descricao",
+          "data_aquisicao",
+          "valor_aquisicao",
+          "valor_atual",
+          "data_criacao",
+          "data_atualizacao",
+          "variacao",
+          "variacao_percentual"
+        ],
+        "properties": {
+          "id_patrimonio": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Nome não vazio após remoção de espaços."
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "Imovel",
+              "Veiculo",
+              "Investimento",
+              "Equipamento",
+              "Outros"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 1000,
+            "nullable": true
+          },
+          "data_aquisicao": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Data válida de 1900-01-01 até o dia atual em America/Sao_Paulo."
+          },
+          "valor_aquisicao": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999999999.99,
+            "multipleOf": 0.01
+          },
+          "valor_atual": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999999999.99,
+            "multipleOf": 0.01
+          },
+          "data_criacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "data_atualizacao": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "variacao": {
+            "type": "number",
+            "description": "Valor atual menos valor de aquisição."
+          },
+          "variacao_percentual": {
+            "type": "number",
+            "nullable": true,
+            "description": "Variação percentual arredondada a duas casas. Null quando aquisição é zero."
+          }
+        }
+      },
+      "PatrimonioFinalLista": {
+        "type": "object",
+        "required": [
+          "dados",
+          "total",
+          "pagina",
+          "limite"
+        ],
+        "properties": {
+          "dados": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatrimonioFinalRegistro"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pagina": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "limite": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "PatrimonioFinalResumo": {
+        "type": "object",
+        "required": [
+          "total_bens",
+          "valor_aquisicao",
+          "valor_atual",
+          "variacao",
+          "variacao_percentual"
+        ],
+        "properties": {
+          "total_bens": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "valor_aquisicao": {
+            "type": "number",
+            "minimum": 0
+          },
+          "valor_atual": {
+            "type": "number",
+            "minimum": 0
+          },
+          "variacao": {
+            "type": "number",
+            "description": "Valor atual menos valor de aquisição."
+          },
+          "variacao_percentual": {
+            "type": "number",
+            "nullable": true,
+            "description": "Variação percentual arredondada a duas casas. Null quando aquisição é zero."
+          }
+        }
+      },
+      "PatrimonioFinalErro": {
         "type": "object",
         "required": [
           "mensagem"

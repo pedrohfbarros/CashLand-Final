@@ -9,6 +9,7 @@
     if (!navegacao || !botao || !lista || !cabecalho) return;
 
     const ICONES = {
+        patrimonio: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M15 15h3"/>',
         agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
         inicio: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
         transacoes: '<path d="M3 8h15"/><path d="m14 4 4 4-4 4"/><path d="M21 16H6"/><path d="m10 12-4 4 4 4"/>',
@@ -44,6 +45,7 @@
         { chave: 'contas', texto: 'Contas', href: '/tela-principal/listar-contas' },
         { chave: 'categorias', texto: 'Categorias', href: '/tela-principal/listar-categoria' },
         { chave: 'agenda', texto: 'Agenda Financeira', href: '/tela-principal/agenda' },
+        { chave: 'patrimonio', texto: 'Patrimônio Pessoal', href: '/tela-principal/patrimonio' },
         { chave: 'perfil', texto: 'Perfil', href: '/tela-principal/editar-usuario', perfil: true }
     ];
     const ROTAS_ADMIN = [
@@ -62,6 +64,7 @@
     // Qual item representa a página atual (inclui telas de criação e edição).
     function chaveAtual() {
         const caminho = location.pathname;
+        if (caminho === '/tela-principal/patrimonio' || caminho === '/tela-principal/patrimonio/') return 'patrimonio';
         if (caminho === '/tela-principal/agenda' || caminho === '/tela-principal/agenda/') return 'agenda';
         if (caminho === '/tela-principal' || caminho === '/tela-principal/') return admin ? 'financas' : 'inicio';
         if (caminho === '/tela-admin' || caminho === '/tela-admin/') return 'inicio';

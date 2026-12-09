@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrimônio Pessoal — CashLand</title>
+  <link rel="icon" href="/CashLand%20emerald%20C%20icon.png">
+  <link rel="stylesheet" href="/template.css">
+  <link rel="stylesheet" href="/rf-final02/style.css">
+  <script src="/menu-superior.js" defer></script>
+  <script src="/protecao.js" defer></script>
+  <script src="/rf-final02/app.js" defer></script>
+</head>
+<body>
+<p id="pat-loading" role="status">Verificando sessão…</p>
+<div id="container" hidden>
+        <div id="div-superior">
+
+            <div id="div-nome-sistema">
+                <a href="/tela-principal">
+                    <h1>CashLand</h1>
+                </a>
+            </div>
+
+            <div id="div-nav">
+                <button id="botao-opcoes" type="button" aria-expanded="false" aria-controls="lista-opcoes">
+                    Opções <span aria-hidden="true">▾</span>
+                </button>
+                <nav id="lista-opcoes" aria-label="Opções de navegação" hidden>
+                    <a href="/tela-principal/listar-categoria">Gerir categorias</a>
+                    <a href="/tela-principal/listar-contas">Gerir contas financeiras</a>
+                    <a href="/tela-principal/criar-transacao">Adicionar transação</a>
+                    <a href="/tela-principal/listar-transacoes">Gerir transações</a>
+                    <a href="/tela-principal/listar-metas">Gerir metas</a>
+                </nav>
+            </div>
+            <div id="div-resumo-usuario">
+                <div id="div-saldo-usuario">
+                    <button id="botao-saldo-usuario" type="button" aria-expanded="false" aria-controls="lista-contas-saldo">
+                        <small>Saldo atual <span aria-hidden="true">▾</span></small>
+                        <strong id="saldo-usuario" aria-live="polite">Carregando...</strong>
+                        <small id="nome-conta-saldo">Selecionar conta</small>
+                    </button>
+                    <div id="lista-contas-saldo" hidden>
+                        <label for="conta-saldo-usuario">Conta financeira</label>
+                        <select id="conta-saldo-usuario" size="3" disabled></select>
+                    </div>
+                </div>
+                <div id="div-nome-usuario">
+                    <h3><span id="nome-usuario"></span></h3>
+                </div>
+            </div>
+            <div id="div-usuario">
+                <a href="/tela-principal/editar-usuario">
+                    <img src="/User_icon_black.png" alt="icone usuario">
+                </a>
+            </div>
+            <div id="form-logout">
+                <form id="meuForm-Logout">
+                    <input type="submit" value="Sair">
+                </form>
+            </div>
+        </div>
+
+  <main id="container-conteudo" class="pagina-listagem patrimonio-page">
+    <header class="pat-heading"><div><h2>Patrimônio Pessoal</h2><p>Gerencie seus bens e acompanhe a valorização do patrimônio.</p></div><button type="button" class="pat-primary" id="pat-new">+ Novo bem</button></header>
+    <p id="pat-message" role="status" aria-live="polite" hidden></p>
+    <p class="pat-hint">Indicadores de todos os seus bens, independentemente dos filtros.</p>
+    <section class="pat-summary" aria-label="Indicadores patrimoniais">
+      <article><span>Patrimônio atual</span><strong id="pat-atual">—</strong></article>
+      <article><span>Valor de aquisição</span><strong id="pat-aquisicao">—</strong></article>
+      <article><span>Variação patrimonial</span><strong id="pat-variacao">—</strong><small id="pat-percentual">—</small></article>
+      <article><span>Total de bens</span><strong id="pat-total">—</strong></article>
+    </section>
+    <section class="pat-card" aria-labelledby="pat-filter-title"><h3 id="pat-filter-title">Filtrar bens</h3>
+      <form id="pat-filter"><div class="pat-fields pat-filter-fields">
+        <label>Nome<input name="pesquisa" maxlength="100" placeholder="Pesquisar por nome"></label>
+        <label>Tipo<select name="tipo"><option value="">Todos</option><option value="Imovel">Imóvel</option><option value="Veiculo">Veículo</option><option value="Investimento">Investimento</option><option value="Equipamento">Equipamento</option><option value="Outros">Outros bens</option></select></label>
+      </div><div class="pat-actions"><button type="submit" class="pat-primary">Pesquisar</button><button type="reset">Limpar</button></div></form>
+    </section>
+    <section class="pat-card" aria-labelledby="pat-list-title"><div class="pat-heading"><h3 id="pat-list-title">Meus bens patrimoniais</h3><span id="pat-count" aria-live="polite"></span></div>
+      <p id="pat-empty" role="status" hidden></p>
+      <div class="pat-table-wrap" tabindex="0" aria-label="Tabela de bens patrimoniais"><table><thead><tr><th>Nome / tipo</th><th>Aquisição</th><th>Valor de aquisição</th><th>Valor atual</th><th>Variação</th><th>Ações</th></tr></thead><tbody id="pat-rows"></tbody></table></div>
+      <div class="pat-pagination"><button type="button" id="pat-prev">Anterior</button><span id="pat-page">Página 1</span><button type="button" id="pat-next">Próxima</button></div>
+    </section>
+  </main>
+</div>
+<dialog id="pat-dialog" aria-labelledby="pat-dialog-title"><form id="pat-form">
+  <div class="pat-heading"><h2 id="pat-dialog-title">Novo bem</h2><button type="button" id="pat-close" aria-label="Fechar">×</button></div>
+  <p class="pat-hint">Campos com * são obrigatórios. O cadastro não altera o saldo das contas.</p>
+  <div class="pat-fields">
+    <label class="pat-wide">Nome *<input name="nome" required maxlength="100" placeholder="Ex.: Apartamento"></label>
+    <label>Tipo *<select name="tipo" required><option value="">Selecione</option><option value="Imovel">Imóvel</option><option value="Veiculo">Veículo</option><option value="Investimento">Investimento</option><option value="Equipamento">Equipamento</option><option value="Outros">Outros bens</option></select></label>
+    <label>Data de aquisição *<input type="date" name="data_aquisicao" min="1900-01-01" required></label>
+    <label>Valor de aquisição (R$) *<input type="number" name="valor_aquisicao" min="0" max="9999999999.99" step="0.01" required></label>
+    <label>Valor atual (R$) *<input type="number" name="valor_atual" min="0" max="9999999999.99" step="0.01" required></label>
+    <label class="pat-wide">Descrição<textarea name="descricao" maxlength="1000" rows="3"></textarea></label>
+  </div><p id="pat-form-error" role="alert" hidden></p>
+  <div class="pat-actions"><button type="submit" class="pat-primary" id="pat-save">Salvar</button><button type="button" id="pat-cancel">Cancelar</button></div>
+</form></dialog>
+<dialog id="pat-delete-dialog" aria-labelledby="pat-delete-title"><h2 id="pat-delete-title">Excluir bem?</h2><p id="pat-delete-text"></p><p>Esta ação não poderá ser desfeita.</p><p id="pat-delete-error" role="alert" hidden></p><div class="pat-actions"><button type="button" class="pat-danger" id="pat-confirm-delete">Excluir</button><button type="button" id="pat-cancel-delete">Cancelar</button></div></dialog>
+</body></html>

@@ -1,0 +1,48 @@
+#pat-loading { padding: 24px; text-align: center; }
+.patrimonio-page { width: 100%; max-width: 1500px; margin: 0 auto; }
+.pat-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.pat-heading h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+.pat-heading p, .pat-hint { color: var(--texto-suave); margin-top: 5px; }
+.pat-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%), 1fr)); gap: 12px; }
+.pat-summary article, .pat-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 20px; box-shadow: var(--sombra); min-width: 0; }
+.pat-summary span { color: var(--texto-suave); font-size: .85rem; display: block; }
+.pat-summary strong { display: block; font-size: 1.5rem; margin-top: 8px; overflow-wrap: anywhere; }
+.pat-card h3 { font-size: 1.05rem; margin-bottom: 12px; }
+.pat-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.pat-filter-fields { grid-template-columns: repeat(auto-fit,minmax(min(140px,100%),1fr)); }
+.pat-wide { grid-column: 1/-1; }
+.pat-fields label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 600; min-width: 0; }
+.pat-fields input, .pat-fields select, .pat-fields textarea { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--borda-forte); background: var(--superficie); color: var(--texto); border-radius: 9px; padding: 10px; font: inherit; font-weight: 400; }
+.pat-fields textarea { resize: vertical; }
+.patrimonio-page button, #pat-dialog button, #pat-delete-dialog button { border: 1px solid var(--borda-forte); border-radius: 9px; padding: 9px 13px; background: var(--superficie); color: var(--texto); cursor: pointer; font-weight: 600; width: auto; min-height: 36px; }
+.patrimonio-page .pat-primary, #pat-dialog .pat-primary { background: var(--primaria-escura); color: white; border-color: var(--primaria-escura); }
+#pat-delete-dialog .pat-danger { background: var(--erro); color: white; border-color: var(--erro); }
+.patrimonio-page button:disabled, #pat-dialog button:disabled, #pat-delete-dialog button:disabled { opacity: .5; cursor: not-allowed; }
+.patrimonio-page button:focus-visible, #pat-dialog :focus-visible, #pat-delete-dialog :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.pat-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pat-table-wrap { overflow-x: auto; margin-top: 8px; }
+.pat-table-wrap table { border-collapse: collapse; width: 100%; min-width: 700px; text-align: left; }
+.pat-table-wrap th, .pat-table-wrap td { padding: 12px 8px; border-bottom: 1px solid var(--borda); vertical-align: middle; text-align: left; }
+.pat-table-wrap th { color: var(--texto-suave); font-size: .78rem; background: var(--fundo); }
+.pat-table-wrap td { font-size: .9rem; overflow-wrap: anywhere; }
+.pat-table-wrap td:first-child { max-width: 280px; }
+.pat-table-wrap small { display: block; margin-top: 5px; color: var(--texto-suave); }
+.pat-table-wrap button { margin: 2px; font-size: .8rem; }
+.pat-status { display: inline-block; border-radius: 20px; padding: 5px 9px; background: var(--aviso-suave); color: var(--aviso); font-size: .78rem; font-weight: 600; }
+.pat-status[data-status="Concluido"] { background: var(--sucesso-suave); color: var(--sucesso); }
+.pat-status[data-status="Vencido"] { background: var(--erro-suave); color: var(--erro); }
+.pat-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 12px; margin-top: 16px; }
+#pat-count, #pat-page { color: var(--texto-suave); font-size: .85rem; }
+#pat-empty { padding: 14px; color: var(--texto-suave); }
+#pat-message, #pat-form-error, #pat-delete-error { padding: 12px; border-radius: 9px; background: var(--sucesso-suave); color: var(--sucesso); }
+#pat-message[data-error="true"], #pat-form-error, #pat-delete-error { background: var(--erro-suave); color: var(--erro); }
+#pat-dialog, #pat-delete-dialog { position: fixed; margin: auto; inset: 0; max-height: 90dvh; overflow: auto; width: min(620px, calc(100% - 24px)); border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px; color: var(--texto); background: var(--superficie); box-shadow: var(--sombra-flutuante); }
+#pat-delete-dialog { max-width: 440px; }
+#pat-dialog::backdrop, #pat-delete-dialog::backdrop { background: rgba(10,25,18,.45); }
+#pat-dialog .pat-fields, #pat-form-error, #pat-delete-error, #pat-delete-dialog p { margin-top: 14px; }
+@media(max-width: 600px) { #pat-dialog, #pat-delete-dialog, .pat-card { padding: 14px; } #pat-dialog .pat-fields { grid-template-columns: 1fr; } .pat-pagination { justify-content: center; } }
+
+.patrimonio-page .pat-positive { color: var(--sucesso); }
+.patrimonio-page .pat-negative { color: var(--erro); }
+.pat-summary small { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+.pat-table-wrap table { min-width: 780px; }

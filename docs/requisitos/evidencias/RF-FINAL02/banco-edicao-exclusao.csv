@@ -1,0 +1,2 @@
+id_patrimonio,id_usuario,nome,tipo,valor_aquisicao,valor_atual,variacao,data_criacao,data_atualizacao
+1,1,Apartamento,Imovel,250000.00,320000.00,70000.00,2026-12-09 02:47:49.759189+00,2026-12-09 02:52:14.136803+00
