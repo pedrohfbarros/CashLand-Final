@@ -1,3 +1,3 @@
-# João é dono de todo o repositório — toda PR precisa da aprovação dele
-* @JoaoSousa2002
-.github/CODEOWNERS @JoaoSousa2002
+# Responsável pelo repositório da avaliação final
+* @pedrohfbarros
+.github/CODEOWNERS @pedrohfbarros

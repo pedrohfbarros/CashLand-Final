@@ -68,7 +68,7 @@ export async function listarCategorias(req, res) {
     if (id_categoria && id_usuario) {
         const { data: consultaTudo, error } = await supabase
             .from('categorias')
-            .select('*, usuarios!inner(*)')
+            .select('*, usuarios!inner(id_usuario, nome)')
             .eq('id_categoria', id_categoria)
             .eq('id_usuario', id_usuario)
             .maybeSingle();

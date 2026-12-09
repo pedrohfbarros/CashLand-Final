@@ -3,7 +3,7 @@
   "info": {
     "title": "CashLand API",
     "version": "1.0.0",
-    "description": "Contrato da implementação atual: 69 operações de API: 64 das RF-002 a RF-008 e 5 do RF-FINAL01 — Agenda Financeira. A RF-009 (Dashboard, tela principal) não acrescenta operações: consome GET /me, /usuario/listar-contas, /usuario/verificar-saldo, /usuario/listar-categoria, /usuario/listar-transacoes, /usuario/listar-metas e /usuario/listar-orcamentos; cria registros por POST /usuario/criar-transacao, /usuario/criar-categoria, /usuario/criar-meta e /usuario/criar-orcamento; efetiva pendências por PATCH /usuario/editar-transacao; e exclui por DELETE /usuario/excluir-transacao/{id_transacao} e /usuario/deletar-meta/{id_meta}. Páginas HTML, arquivos estáticos e /api-docs não são endpoints de negócio e não integram paths. Nas RF-002 a RF-008 não existem rotas adicionais de detalhe ou paginação; a Agenda Financeira possui consulta por ID e paginação.\n\nAutenticação real: JWT recebido exclusivamente no cookie token. Authorization: Bearer não é lido pelo backend. O login define cookie HttpOnly, SameSite=Strict, duração de duas horas e Secure em produção. Use o login na mesma origem do Swagger UI para que o navegador envie o cookie; o campo Authorize de cookie não consegue definir manualmente um cabeçalho Cookie no navegador. Em curl, use -c e -b. Os endpoints /usuario aceitam sessões Comum e Admin; /admin exige tipo Admin no JWT. O middleware de autenticação valida o JWT, mas não reconsulta status/perfil no banco a cada chamada; verificações adicionais constam em cada operação.\n\nRequisições JSON: quando há Joi, campos desconhecidos são rejeitados, erros são acumulados e os tipos compatíveis são convertidos (exceto valor_meta, valor_orcamento e valor_estimado da Agenda, estritos). Os schemas descrevem os tipos normalizados; conversões e arredondamentos estão indicados nos campos. PATCH pode exigir campos completos, conforme cada schema. Arrays de query usam a chave repetida, por exemplo id_contas=10&id_contas=11. Null permitido pelo Joi em parâmetros não significa que o texto literal null da URL seja convertido em null; omita o filtro para não aplicá-lo.\n\nRespostas: mensagens e status preservam o código, inclusive grafia, 203 no login, 201 na pesquisa de usuários e 501 na solicitação administrativa de reset. Não há envelope global. A Agenda Financeira usa envelope de listagem com paginação. Erros tratados retornam JSON; sem middleware global de erros, exceções não tratadas e falhas do parser Express usam HTML (500, JSON malformado 400 e corpo acima de 100 KB 413). Caminhos inexistentes retornam a página HTML 404, não um erro JSON desta API. Rate limits são por IP, compartilhados entre rotas que usam a mesma instância e executados antes da autenticação; 429 inclui Retry-After.\n\nIDs gerados, timestamps, saldo, valor_atual e status de metas são saídas do banco/backend, não campos de criação. Restrições de DDL podem causar 500 mesmo para valores aceitos pelo Joi; os DDLs das RF anteriores são referências locais; o DDL consolidado da Agenda foi reconstruído a partir da estrutura do Supabase de avaliação. Todos os exemplos são fictícios.\n\nRF-FINAL01: compromissos independentes das transações; situação Vencido é calculada no fuso America/Sao_Paulo. Edição parcial por PATCH, conforme seção 4.3 do guia v16.3. O cookie token é enviado pelo navegador após login na mesma origem."
+    "description": "Contrato da implementação atual: 75 operações de API: 64 das RF-002 a RF-008, 5 do RF-FINAL01 — Agenda Financeira e 6 do RF-FINAL02 — Patrimônio Pessoal. A RF-009 (Dashboard, tela principal) não acrescenta operações: consome GET /me, /usuario/listar-contas, /usuario/verificar-saldo, /usuario/listar-categoria, /usuario/listar-transacoes, /usuario/listar-metas e /usuario/listar-orcamentos; cria registros por POST /usuario/criar-transacao, /usuario/criar-categoria, /usuario/criar-meta e /usuario/criar-orcamento; efetiva pendências por PATCH /usuario/editar-transacao; e exclui por DELETE /usuario/excluir-transacao/{id_transacao} e /usuario/deletar-meta/{id_meta}. Páginas HTML, arquivos estáticos e /api-docs não são endpoints de negócio e não integram paths. Nas RF-002 a RF-008 não existem rotas adicionais de detalhe ou paginação; os dois requisitos finais possuem consulta por ID e paginação.\n\nAutenticação real: JWT recebido exclusivamente no cookie token. Authorization: Bearer não é lido pelo backend. O login define cookie HttpOnly, SameSite=Strict, duração de duas horas e Secure em produção. Use o login na mesma origem do Swagger UI para que o navegador envie o cookie; o campo Authorize de cookie não consegue definir manualmente um cabeçalho Cookie no navegador. Em curl, use -c e -b. Os endpoints /usuario aceitam sessões Comum e Admin; /admin exige tipo Admin no JWT. O middleware de autenticação valida o JWT, mas não reconsulta status/perfil no banco a cada chamada; verificações adicionais constam em cada operação.\n\nRequisições JSON: quando há Joi, campos desconhecidos são rejeitados, erros são acumulados e os tipos compatíveis são convertidos (exceto valor_meta, valor_orcamento e valor_estimado da Agenda, estritos). Os schemas descrevem os tipos normalizados; conversões e arredondamentos estão indicados nos campos. PATCH pode exigir campos completos, conforme cada schema. Arrays de query usam a chave repetida, por exemplo id_contas=10&id_contas=11. Null permitido pelo Joi em parâmetros não significa que o texto literal null da URL seja convertido em null; omita o filtro para não aplicá-lo.\n\nRespostas: mensagens e status preservam o código, inclusive grafia, 203 no login, 201 na pesquisa de usuários e 501 na solicitação administrativa de reset. Não há envelope global. A Agenda Financeira e o Patrimônio Pessoal usam envelope de listagem com paginação. Erros tratados retornam JSON; sem middleware global de erros, exceções não tratadas e falhas do parser Express usam HTML (500, JSON malformado 400 e corpo acima de 100 KB 413). Caminhos inexistentes retornam a página HTML 404, não um erro JSON desta API. Rate limits são por IP, compartilhados entre rotas que usam a mesma instância e executados antes da autenticação; 429 inclui Retry-After.\n\nIDs gerados, timestamps, saldo, valor_atual e status de metas são saídas do banco/backend, não campos de criação. Restrições de DDL podem causar 500 mesmo para valores aceitos pelo Joi; os DDLs das RF anteriores são referências locais; o DDL consolidado da Agenda foi reconstruído a partir da estrutura do Supabase de avaliação. Todos os exemplos são fictícios.\n\nRF-FINAL01: compromissos independentes das transações; situação Vencido é calculada no fuso America/Sao_Paulo. Edição parcial por PATCH, conforme seção 4.3 do guia v16.3. O cookie token é enviado pelo navegador após login na mesma origem.\n\nRF-FINAL02: cadastro, consulta, edição parcial, exclusão e resumo de bens patrimoniais do usuário autenticado, sem movimentar saldos de contas."
   },
   "servers": [
     {
@@ -8700,7 +8700,7 @@
           "RF-004 — Categorias"
         ],
         "summary": "Lista ou consulta categorias (Admin)",
-        "description": "Perfil autorizado: Admin, com cookie token válido. Sem id_categoria efetivo, retorna array de categorias de todos os usuários ou do id_usuario informado. Com id_categoria não zero, retorna objeto único; ambos os IDs restringem também o proprietário. Zero é aceito pelo Joi, mas não ativa o filtro. Com ambos os filtros, a consulta usa usuarios!inner(*) e expõe todos os campos do usuário, inclusive senha_hash e status_reset_senha (defeito existente). Nos demais casos a associação usuarios contém somente id_usuario e nome. Não há pesquisa textual. Array vazio é 200; alvo inexistente nos filtros específicos é 404. Se a categoria desaparecer entre as duas consultas do filtro só por categoria, o controller pode retornar null com 200.\n\nLimite por IP: 240 requisições a cada 10 minutos, compartilhado com as rotas que usam limitadorListagemAdmin. A validação Joi rejeita campos desconhecidos na origem validada (query).",
+        "description": "Perfil autorizado: Admin, com cookie token válido. Sem id_categoria efetivo, retorna array de categorias de todos os usuários ou do id_usuario informado. Com id_categoria não zero, retorna objeto único; ambos os IDs restringem também o proprietário. Zero é aceito pelo Joi, mas não ativa o filtro. Com ambos os filtros, a consulta usa usuarios!inner(id_usuario, nome), preservando a restrição de propriedade. Em todos os casos a associação usuarios contém somente id_usuario e nome. Não há pesquisa textual. Array vazio é 200; alvo inexistente nos filtros específicos é 404. Se a categoria desaparecer entre as duas consultas do filtro só por categoria, o controller pode retornar null com 200.\n\nLimite por IP: 240 requisições a cada 10 minutos, compartilhado com as rotas que usam limitadorListagemAdmin. A validação Joi rejeita campos desconhecidos na origem validada (query).",
         "operationId": "adminListarCategorias",
         "security": [
           {
@@ -8789,9 +8789,6 @@
                       "$ref": "#/components/schemas/CategoriaAdmin"
                     },
                     {
-                      "$ref": "#/components/schemas/CategoriaAdminUsuarioCompleto"
-                    },
-                    {
                       "enum": [
                         null
                       ]
@@ -8839,14 +8836,7 @@
                       "data_criacao": "2026-10-20T12:00:00.000Z",
                       "usuarios": {
                         "id_usuario": 123,
-                        "nome": "Pessoa Exemplo",
-                        "email": "pessoa@example.com",
-                        "senha_hash": "HASH_FICTICIO_NAO_UTILIZAVEL",
-                        "tipo": "Comum",
-                        "status_usuario": "Ativo",
-                        "data_criacao": "2026-10-20T12:00:00.000Z",
-                        "data_inativacao": null,
-                        "status_reset_senha": false
+                        "nome": "Pessoa Exemplo"
                       }
                     }
                   },
@@ -16569,73 +16559,6 @@
           "data_inativacao": null
         }
       },
-      "UsuarioCompletoExposto": {
-        "type": "object",
-        "properties": {
-          "id_usuario": {
-            "type": "integer"
-          },
-          "nome": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string"
-          },
-          "senha_hash": {
-            "type": "string"
-          },
-          "tipo": {
-            "type": "string",
-            "enum": [
-              "Comum",
-              "Admin"
-            ]
-          },
-          "status_usuario": {
-            "type": "string",
-            "enum": [
-              "Ativo",
-              "Inativo"
-            ]
-          },
-          "data_criacao": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "data_inativacao": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "status_reset_senha": {
-            "type": "boolean"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "id_usuario",
-          "nome",
-          "email",
-          "senha_hash",
-          "tipo",
-          "status_usuario",
-          "data_criacao",
-          "data_inativacao",
-          "status_reset_senha"
-        ],
-        "example": {
-          "id_usuario": 123,
-          "nome": "Pessoa Exemplo",
-          "email": "pessoa@example.com",
-          "senha_hash": "HASH_FICTICIO_NAO_UTILIZAVEL",
-          "tipo": "Comum",
-          "status_usuario": "Ativo",
-          "data_criacao": "2026-10-20T12:00:00.000Z",
-          "data_inativacao": null,
-          "status_reset_senha": false
-        },
-        "description": "A consulta administrativa de categorias com id_categoria e id_usuario usa usuarios!inner(*). A implementação expõe inclusive senha_hash e status_reset_senha. Este modelo registra o defeito existente; o hash do exemplo é um marcador fictício, não uma credencial."
-      },
       "Categoria": {
         "type": "object",
         "properties": {
@@ -16723,58 +16646,6 @@
           "usuarios": {
             "id_usuario": 123,
             "nome": "Pessoa Exemplo"
-          }
-        }
-      },
-      "CategoriaAdminUsuarioCompleto": {
-        "type": "object",
-        "properties": {
-          "id_categoria": {
-            "type": "integer"
-          },
-          "id_usuario": {
-            "type": "integer"
-          },
-          "nome": {
-            "type": "string"
-          },
-          "descricao": {
-            "type": "string",
-            "nullable": true
-          },
-          "data_criacao": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "usuarios": {
-            "$ref": "#/components/schemas/UsuarioCompletoExposto"
-          }
-        },
-        "additionalProperties": false,
-        "required": [
-          "id_categoria",
-          "id_usuario",
-          "nome",
-          "descricao",
-          "data_criacao",
-          "usuarios"
-        ],
-        "example": {
-          "id_categoria": 30,
-          "id_usuario": 123,
-          "nome": "Categoria de teste",
-          "descricao": "Despesas fictícias",
-          "data_criacao": "2026-10-20T12:00:00.000Z",
-          "usuarios": {
-            "id_usuario": 123,
-            "nome": "Pessoa Exemplo",
-            "email": "pessoa@example.com",
-            "senha_hash": "HASH_FICTICIO_NAO_UTILIZAVEL",
-            "tipo": "Comum",
-            "status_usuario": "Ativo",
-            "data_criacao": "2026-10-20T12:00:00.000Z",
-            "data_inativacao": null,
-            "status_reset_senha": false
           }
         }
       },

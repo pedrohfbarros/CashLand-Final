@@ -1,38 +1,55 @@
-### Composição da Equipe
+# CashLand — Avaliação Final
 
-| ID  | Nome Completo                          | Papel Primário | Papel Secundário | E-mail / Contato                |
-| --- | -------------------------------------- | -------------- | ---------------- | ------------------------------- |
-| 1   | João Victor Sousa da Conceição         | Scrum Master   | Fullstack        | joao47064706@edu.df.senac.br    |
-| 2   | Natasha Fabiana Montenegro de Oliveira | Fullstack      |                  | natasha59249796@edu.df.senac.br |
-| 3   | Pedro Henrique Ferreira Barros         | Fullstack      |                  | pedro59528666@edu.df.senac.br   |
-| 4   | Pedro Henrique Sobral Limões           | Fullstack      |                  | pedro59694736@edu.df.senac.br   |
-| 5   | Igor Amore Lima da Costa               | UI/UX Design   | Fullstack        | igor56730136@edu.df.senac.br    |
-| 6   | Victor Hugo de Melo Lima               | Fullstack      |                  | victor58995026@edu.df.senac.br  |
+### Composição da equipe original
+
+| ID  | Nome Completo                          | Papel Primário | Papel Secundário |
+| --- | -------------------------------------- | -------------- | ---------------- |
+| 1   | João Victor Sousa da Conceição         | Scrum Master   | Fullstack |
+| 2   | Natasha Fabiana Montenegro de Oliveira | Fullstack      | |
+| 3   | Pedro Henrique Ferreira Barros         | Fullstack      | |
+| 4   | Pedro Henrique Sobral Limões           | Fullstack      | |
+| 5   | Igor Amore Lima da Costa               | UI/UX Design   | Fullstack |
+| 6   | Victor Hugo de Melo Lima               | Fullstack      | |
+
+A base do CashLand é de autoria coletiva da equipe acima. Pedro Henrique Ferreira Barros é responsável pela evolução e entrega individual desta avaliação final (RF-FINAL01 e RF-FINAL02). A cópia utiliza repositório, hospedagem e banco próprios, sem alterar a autoria do projeto original.
 
 ### Identificação
 
 - **NOME_DO_PROJETO:** CashLand
 
-- **DESCRICAO_BREVE:** Sistema Web para gerenciamento financeiro pessoal, com funcionalidades de criação de metas, agenda, categorização, lançamentos financeiros, dashboard de gastos etc.
+- **DESCRICAO_BREVE:** Sistema Web para gerenciamento financeiro pessoal, com funcionalidades de criação de metas, categorização, lançamentos financeiros, dashboard de gastos, agenda financeira e gerenciamento de patrimônio pessoal.
 
 ### Localização dos Artefatos
 
-- **LINK_REPOSITORIO_GITHUB:** https://github.com/JoaoSousa2002/CashLand
+- **LINK_REPOSITORIO_GITHUB:** https://github.com/pedrohfbarros/CashLand-Final
 - **BRANCH_PRINCIPAL:** main
-- **LINK_APLICACAO_DEPLOY:** https://cashland-cdf0.onrender.com/
-- **PAINEL_RENDER (privado, para a equipe):** https://dashboard.render.com/web/srv-dafl4k0n74is73aguusg/deploys
-- **LINK_BANCO_DADOS:** https://supabase.com/dashboard/project/xjfgkakjpuxoznbwznyb
-- **LINK_API_SWAGGER:** https://cashland-cdf0.onrender.com/api-docs/
-- **LINK_DEMONSTRAÇÃO:** https://cashland-cdf0.onrender.com/
+- **LINK_APLICACAO_DEPLOY:** https://cashland-final.onrender.com/
+- **Hospedagem:** Render, instância independente (plano gratuito; o primeiro acesso após inatividade pode demorar).
+- **LINK_BANCO_DADOS:** https://supabase.com/dashboard/project/llgyvjpsizsfhnvowvvp (acesso restrito; leitura para o professor pendente de configuração)
+- **LINK_API_SWAGGER:** https://cashland-final.onrender.com/api-docs/
+- **LINK_DEMONSTRAÇÃO:** https://cashland-final.onrender.com/
+
+- **Repositório da base original (créditos):** https://github.com/JoaoSousa2002/CashLand
+
+### Requisitos da avaliação final
+
+| Requisito | Aplicação online | Documentação |
+|---|---|---|
+| RF-FINAL01 — Gerenciar Agenda Financeira | [Agenda](https://cashland-final.onrender.com/tela-principal/agenda) | [T1 a T6](docs/requisitos/RF-FINAL01-Agenda-Financeira.md) |
+| RF-FINAL02 — Gerenciar Patrimônio Pessoal | [Patrimônio](https://cashland-final.onrender.com/tela-principal/patrimonio) | [T1 a T6](docs/requisitos/RF-FINAL02-Patrimonio-Pessoal.md) |
+
+Os módulos não movimentam automaticamente os saldos das contas. Ambos foram integrados à main e publicados no Render, com consulta online, cadastro de compromisso e edição patrimonial confirmados em 09/12/2026. A última regressão executada antes desta revisão registrou 221 aprovações e nenhuma falha; o E2E IDOR com banco separado não foi executado.
+
+Acesse os módulos após login. A conta de demonstração e o acesso de leitura ao banco devem ser disponibilizados ao professor por canal restrito. A configuração do Brevo no ambiente independente ainda está pendente, portanto cadastro por código e recuperação de senha online não estão validados.
 
 ### Execução e exemplos de curl
 
 #### Pré-requisitos
 
-- Node.js 20 ou superior e npm.
+- Node.js e npm. A versão utilizada nesta avaliação e no Render é 24.14.0.
 - Git, para clonar o repositório, ou uma cópia extraída do projeto.
-- Projeto Supabase configurado com as tabelas, funções e triggers utilizados pelo CashLand. Os DDLs de referência estão em `database/ddl/`; iniciar o servidor não cria o banco automaticamente.
-- Conta de usuário cadastrada para acessar a aplicação; o cadastro por código está exemplificado abaixo.
+- Projeto Supabase configurado com as tabelas, funções e triggers utilizados pelo CashLand. Os DDLs de referência estão em `database/ddl/`; iniciar o servidor não cria o banco automaticamente. Os DDLs consolidados dos requisitos finais estão em `database/rf-final01-agenda-financeira-ddl.sql` e `database/rf-final02-patrimonio-pessoal-ddl.sql`. Não reaplique DDLs consolidados e migrations que criam os mesmos objetos em um ambiente já configurado.
+- Conta de usuário cadastrada para acessar a aplicação; o cadastro por código depende da configuração de e-mail e está exemplificado abaixo.
 - Python 3 e o pacote `requests` somente para utilizar o testador Python.
 
 #### Executar localmente
@@ -40,8 +57,8 @@
 Clone o repositório e entre na pasta, ou abra o terminal na raiz da cópia já extraída:
 
 ```bash
-git clone https://github.com/JoaoSousa2002/CashLand.git
-cd CashLand
+git clone https://github.com/pedrohfbarros/CashLand-Final.git
+cd CashLand-Final
 ```
 
 Instale as dependências e crie a configuração local:
@@ -73,8 +90,8 @@ npm start
 - Aplicação local: http://localhost:3000/
 - Listagem local de metas: http://localhost:3000/tela-principal/listar-metas
 - Swagger local: http://localhost:3000/api-docs/
-- Aplicação publicada: https://cashland-cdf0.onrender.com/
-- Swagger publicado: https://cashland-cdf0.onrender.com/api-docs/
+- Aplicação publicada: https://cashland-final.onrender.com/
+- Swagger publicado: https://cashland-final.onrender.com/api-docs/
 
 #### Executar testes
 
@@ -156,7 +173,7 @@ Os exemplos abaixo usam Bash. Substitua o email, a senha e os identificadores pe
 Defina a URL publicada; para testar localmente, troque o valor por `http://localhost:3000`:
 
 ```bash
-BASE_URL='https://cashland-cdf0.onrender.com'
+BASE_URL='https://cashland-final.onrender.com'
 ```
 
 **Login do usuário comum — HTTP 200:** o servidor grava o JWT no cookie `token`. O arquivo de cookies deve acompanhar as chamadas seguintes.
@@ -500,23 +517,23 @@ incluir as rotas de páginas HTML, arquivos estáticos ou criar rotas de detalhe
 | RF-007 — metas financeiras                | 7         |
 | RF-008 — orçamentos                       | 7         |
 | RF-009 — Dashboard (reutiliza 14 acima)   | 0         |
-| **Total**                                 | **64**    |
+| RF-FINAL01 — Agenda Financeira             | 5         |
+| RF-FINAL02 — Patrimônio Pessoal            | 6         |
+| **Total**                                 | **75**    |
 
 Os modelos preservam as respostas reais, inclusive `mensagem` versus `erro`, arrays
-sem envelope e o objeto `{mensagem, metas}`. Não há paginação no servidor. Joi retorna
+sem envelope e o objeto `{mensagem, metas}`. Os módulos originais não usam paginação no servidor; os dois requisitos finais usam listagem paginada com envelope `dados`, `total`, `pagina` e `limite`. Joi retorna
 `400` com `{mensagem, erros: [{campo, mensagem}]}`; erros não tratados e JSON malformado
 podem retornar HTML pelo Express. Os limites por IP e suas janelas estão descritos em
 cada operação, incluindo `429` e `Retry-After`.
 
-Divergências conhecidas, documentadas sem mudar o backend:
+Divergências conhecidas e revisão de segurança:
 
 - O mecanismo real é `CookieAuth` (`token`), não o `BearerAuth` solicitado pelo guia.
 - Códigos como `200` em criações de conta/categoria, `201` em pesquisa de usuários,
   `203` no login com reset pendente e `501` no reset administrativo são intencionais
   na documentação porque refletem os controllers atuais.
-- A consulta administrativa de categorias com **ambos** `id_categoria` e `id_usuario`
-  seleciona todos os campos do usuário associado, inclusive `senha_hash`. Esse defeito
-  de exposição está representado no schema; nenhum hash real foi usado nos exemplos.
+- Na base original, a consulta administrativa de categorias com ambos os filtros retornava campos sensíveis do usuário associado. Nesta revisão de segurança, a projeção foi limitada a `id_usuario` e `nome`, mantendo o filtro de propriedade e o contrato dos demais modos de consulta. A regressão e a confirmação funcional desta correção estão pendentes.
 - A edição da categoria padrão verifica o nome novo, permitindo renomeá-la; a validação
   compartilhada de contas não verifica inatividade. Joi e DDL também diferem em algumas
   regras de transações e quantidade mínima de parcelas. Consulte as descrições das operações.
